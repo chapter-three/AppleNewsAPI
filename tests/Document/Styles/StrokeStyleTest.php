@@ -27,7 +27,7 @@ class StrokeStyleTest extends \PHPUnit\Framework\TestCase {
     $this->assertEquals($json, $obj->json());
     @$obj->setColor('#00000');
     $this->assertEquals($json, $obj->json());
-    @$obj->setColor('blue');
+    @$obj->setColor('notacolor');
     $this->assertEquals($json, $obj->json());
 
     @$obj->setStyle('asdf');

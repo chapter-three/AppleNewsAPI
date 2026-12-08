@@ -26,13 +26,13 @@ class DropCapStyleTest extends \PHPUnit\Framework\TestCase {
     $this->assertEquals($json, $obj->json());
     @$obj->setTextColor('#00000');
     $this->assertEquals($json, $obj->json());
-    @$obj->setTextColor('blue');
+    @$obj->setTextColor('notacolor');
     $this->assertEquals($json, $obj->json());
     @$obj->setBackgroundColor('000000');
     $this->assertEquals($json, $obj->json());
     @$obj->setBackgroundColor('#00000');
     $this->assertEquals($json, $obj->json());
-    @$obj->setBackgroundColor('blue');
+    @$obj->setBackgroundColor('notacolor');
     $this->assertEquals($json, $obj->json());
 
     // Optional properties.

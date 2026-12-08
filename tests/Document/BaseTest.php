@@ -133,12 +133,12 @@ class BaseTest extends \PHPUnit\Framework\TestCase {
         '#00', '#0000000000', '#',
         // Missing "#".
         '000', '000000', '00000000',
-        // Not uppercase.
-        '#fff', '#ffffff', '#ffffffff',
+        // Wrong number of digits.
+        '#', '#0', '#00', '#00000', '#0000000', '#000000000',
         // Digit out of range.
         '#00G', '#G00000', '#00G00000',
-        // Not hex color.
-        'blue', 'black',
+        // Not a color name, or not lowercase.
+        'blu', 'Blue', 'RED', 'none', '',
       ) as $value
     ) {
       $this->assertEquals(FALSE,
@@ -148,6 +148,10 @@ class BaseTest extends \PHPUnit\Framework\TestCase {
         '#000', '#FFF', '#3C6',
         '#000000', '#FFFFFF', '#3C69F0',
         '#00000000', '#FFFFFFFF', '#3C69F0E1',
+        // Lowercase and four-digit RGBA, as in Apple's examples.
+        '#c00', '#fc0a', '#0000ff', '#000000aa', '#Fc0A',
+        // Color names.
+        'red', 'lightgreen', 'rebeccapurple', 'lightgoldenrodyellow', 'transparent',
       ) as $value
     ) {
       $this->assertEquals(TRUE,

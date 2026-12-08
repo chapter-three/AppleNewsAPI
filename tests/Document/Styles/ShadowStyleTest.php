@@ -26,7 +26,7 @@ class ShadowStyleTest extends \PHPUnit\Framework\TestCase {
     // Test Validation.
     @$obj->setColor('000000');
     $this->assertEquals($json, $obj->json());
-    @$obj->setColor('blue');
+    @$obj->setColor('notacolor');
     $this->assertEquals($json, $obj->json());
 
     @$obj->setRadius(1000);

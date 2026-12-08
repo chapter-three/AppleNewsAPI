@@ -15,6 +15,45 @@ namespace ChapterThree\AppleNewsAPI\Document;
 abstract class Base implements \JsonSerializable {
 
   /**
+   * Color names Apple News Format accepts: the CSS named colors, and
+   * "transparent".
+   *
+   * @see https://developer.apple.com/documentation/applenewsformat/color
+   */
+  const COLOR_NAMES = [
+    'aliceblue', 'antiquewhite', 'aqua', 'aquamarine', 'azure', 'beige',
+    'bisque', 'black', 'blanchedalmond', 'blue', 'blueviolet', 'brown',
+    'burlywood', 'cadetblue', 'chartreuse', 'chocolate', 'coral',
+    'cornflowerblue', 'cornsilk', 'crimson', 'cyan', 'darkblue', 'darkcyan',
+    'darkgoldenrod', 'darkgray', 'darkgreen', 'darkgrey', 'darkkhaki',
+    'darkmagenta', 'darkolivegreen', 'darkorange', 'darkorchid', 'darkred',
+    'darksalmon', 'darkseagreen', 'darkslateblue', 'darkslategray',
+    'darkslategrey', 'darkturquoise', 'darkviolet', 'deeppink', 'deepskyblue',
+    'dimgray', 'dimgrey', 'dodgerblue', 'firebrick', 'floralwhite',
+    'forestgreen', 'fuchsia', 'gainsboro', 'ghostwhite', 'gold', 'goldenrod',
+    'gray', 'green', 'greenyellow', 'grey', 'honeydew', 'hotpink', 'indianred',
+    'indigo', 'ivory', 'khaki', 'lavender', 'lavenderblush', 'lawngreen',
+    'lemonchiffon', 'lightblue', 'lightcoral', 'lightcyan',
+    'lightgoldenrodyellow', 'lightgray', 'lightgreen', 'lightgrey',
+    'lightpink', 'lightsalmon', 'lightseagreen', 'lightskyblue',
+    'lightslategray', 'lightslategrey', 'lightsteelblue', 'lightyellow',
+    'lime', 'limegreen', 'linen', 'magenta', 'maroon', 'mediumaquamarine',
+    'mediumblue', 'mediumorchid', 'mediumpurple', 'mediumseagreen',
+    'mediumslateblue', 'mediumspringgreen', 'mediumturquoise',
+    'mediumvioletred', 'midnightblue', 'mintcream', 'mistyrose', 'moccasin',
+    'navajowhite', 'navy', 'oldlace', 'olive', 'olivedrab', 'orange',
+    'orangered', 'orchid', 'palegoldenrod', 'palegreen', 'paleturquoise',
+    'palevioletred', 'papayawhip', 'peachpuff', 'peru', 'pink', 'plum',
+    'powderblue', 'purple', 'rebeccapurple', 'red', 'rosybrown', 'royalblue',
+    'saddlebrown', 'salmon', 'sandybrown', 'seagreen', 'seashell', 'sienna',
+    'silver', 'skyblue', 'slateblue', 'slategray', 'slategrey', 'snow',
+    'springgreen', 'steelblue', 'tan', 'teal', 'thistle', 'tomato',
+    'turquoise', 'violet', 'wheat', 'white', 'whitesmoke', 'yellow',
+    'yellowgreen', 'transparent',
+  ];
+
+
+  /**
    * Implements JsonSerializable::jsonSerialize().
    */
   public function jsonSerialize(): mixed {
@@ -166,10 +205,13 @@ abstract class Base implements \JsonSerializable {
   }
 
   /**
-   * Helper to validate color hex code.
+   * Helper to validate a color.
    *
-   * Valid codes are hexadecimal numbers of length 3, 6 or 8 (with opacity),
-   * prefixed with "#".
+   * Accepts the formats Apple News Format documents: "#" followed by 3, 4, 6
+   * or 8 hexadecimal digits (RGB or RGBA, in either case), or a CSS color
+   * name such as "red" or "rebeccapurple".
+   *
+   * @see https://developer.apple.com/documentation/applenewsformat/color
    *
    * @param mixed $value
    *   Value.
@@ -178,8 +220,11 @@ abstract class Base implements \JsonSerializable {
    *   Result.
    */
   protected static function isHexColor(mixed $value): bool {
-    return is_string($value) && preg_match('/^#[0-9A-F]+$/', $value) &&
-      in_array(strlen($value), array(4, 7, 9));
+    if (!is_string($value)) {
+      return FALSE;
+    }
+    return preg_match('/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $value) === 1 ||
+      in_array($value, self::COLOR_NAMES, TRUE);
   }
 
   /**
