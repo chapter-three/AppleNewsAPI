@@ -346,4 +346,25 @@ class FormatUpdateTest extends \PHPUnit\Framework\TestCase {
     $this->assertNotFalse(@$doc->json());
   }
 
+  /**
+   * Font weights are sent as numbers or names.
+   */
+  public function testFontWeight() {
+    $style = new \ChapterThree\AppleNewsAPI\Document\Styles\ComponentTextStyle();
+    $this->assertSame('medium', $style->setFontWeight('medium')->getFontWeight());
+    $this->assertSame(500, $style->setFontWeight(500)->getFontWeight());
+    // Numeric strings are converted, since the format requires numbers.
+    $this->assertSame(700, $style->setFontWeight('700')->getFontWeight());
+    $this->assertStringContainsString('"fontWeight":700', $style->json());
+    // Invalid weights are rejected and the previous value is kept.
+    foreach (['heavyish', 'Bold', 550, 1000, '0', 0] as $invalid) {
+      @$style->setFontWeight($invalid);
+      $this->assertSame(700, $style->getFontWeight());
+    }
+    $conditional = new \ChapterThree\AppleNewsAPI\Document\Conditionals\ConditionalComponentTextStyle(
+      (new \ChapterThree\AppleNewsAPI\Document\Conditionals\Condition())->setPreferredColorScheme('dark')
+    );
+    $this->assertSame(300, $conditional->setFontWeight('300')->getFontWeight());
+  }
+
 }

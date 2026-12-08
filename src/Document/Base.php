@@ -205,6 +205,40 @@ abstract class Base implements \JsonSerializable {
   }
 
   /**
+   * Font weight names Apple News Format accepts.
+   *
+   * @see https://developer.apple.com/documentation/applenewsformat/textstyle
+   */
+  const FONT_WEIGHT_NAMES = [
+    'thin', 'extra-light', 'extralight', 'ultra-light', 'light', 'regular',
+    'normal', 'book', 'roman', 'medium', 'semi-bold', 'semibold', 'demi-bold',
+    'demibold', 'bold', 'extra-bold', 'extrabold', 'ultra-bold', 'ultrabold',
+    'black', 'heavy', 'lighter', 'bolder',
+  ];
+
+  /**
+   * Normalizes a font weight.
+   *
+   * Numeric weights must be sent as numbers, so a numeric string such as
+   * "500" is converted to the integer 500.
+   *
+   * @param int|string $value
+   *   A weight from 100 to 900 in steps of 100, or a weight name.
+   *
+   * @return int|string|null
+   *   The weight to store, or NULL if it is not valid.
+   */
+  protected static function normalizeFontWeight(int|string $value): int|string|null {
+    if (is_string($value) && preg_match('/^[1-9]00$/', $value)) {
+      $value = (int) $value;
+    }
+    if (is_int($value)) {
+      return $value >= 100 && $value <= 900 && $value % 100 === 0 ? $value : NULL;
+    }
+    return in_array($value, self::FONT_WEIGHT_NAMES, TRUE) ? $value : NULL;
+  }
+
+  /**
    * Helper to validate a color.
    *
    * Accepts the formats Apple News Format documents: "#" followed by 3, 4, 6

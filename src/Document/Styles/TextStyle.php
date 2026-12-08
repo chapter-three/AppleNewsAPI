@@ -190,7 +190,12 @@ class TextStyle extends Base {
    * @return $this
    */
   public function setFontWeight(int|string $value): static {
-    $this->fontWeight = $value;
+    $weight = static::normalizeFontWeight($value);
+    if ($weight === NULL) {
+      $this->triggerError('fontWeight "' . $value . '" is not valid.');
+      return $this;
+    }
+    $this->fontWeight = $weight;
     return $this;
   }
 
