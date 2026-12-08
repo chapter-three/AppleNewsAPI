@@ -175,6 +175,9 @@ class Curl extends Base {
         'Content-Length'
       ]
     );
+    // Likewise drop the body of a previous POST: without this the reused
+    // handle would send it again with the DELETE request.
+    $this->client->setOpt(CURLOPT_HTTPGET, TRUE);
     return $this->request($data);
   }
 
@@ -187,7 +190,7 @@ class Curl extends Base {
    * @param array<string, mixed> $data Associative array to pass to endpoints, with keys:
    *   - json - JSON string.
    *   - files - Array of file paths keyed on URL used to reference file in json.
-   *   - metadata - Associative array of metadata.
+   *   - metadata - JSON string, or an array to encode as JSON.
    *
    * @return mixed Decoded response body: an object for a JSON response, NULL when
    *   there is no body (for example 204 No Content).
@@ -196,7 +199,7 @@ class Curl extends Base {
     parent::post($path, $path_args, $data);
 
     // JSON string to be posted to PublisherAPI instead of article.json file.
-    $json = isset($data['json']) && is_string($data['json']) ? $data['json'] : '';
+    $json = $this->jsonPart($data['json'] ?? NULL, 'json');
 
     // Article assests (article.json, images, fonts etc...).
     $files = isset($data['files']) && is_array($data['files']) ? $data['files'] : [];
@@ -220,13 +223,14 @@ class Curl extends Base {
     }
 
     // Article metadata.
-    if (!empty($data['metadata']) && is_string($data['metadata'])) {
+    $metadata = $this->jsonPart($data['metadata'] ?? NULL, 'metadata');
+    if (!empty($metadata)) {
       $multiparts[] = $this->multipartPart(
         [
           'name' => 'metadata'
         ],
         'application/json',
-        $data['metadata']
+        $metadata
       );
     }
 
@@ -271,6 +275,32 @@ class Curl extends Base {
     );
     // Send POST request.
     return $this->request($contents);
+  }
+
+  /**
+   * Prepares the article or metadata part of a POST request.
+   *
+   * @param mixed $value A JSON string, or an array or object (for example a
+   *   Document) to encode as JSON. NULL or an empty value means no part.
+   * @param string $name Name of the part, for error messages.
+   *
+   * @return string JSON string; empty if there is nothing to send.
+   */
+  protected function jsonPart(mixed $value, string $name): string {
+    if ($value === NULL || $value === '' || $value === []) {
+      return '';
+    }
+    if (is_string($value)) {
+      return $value;
+    }
+    if (!is_array($value) && !is_object($value)) {
+      throw new \InvalidArgumentException('"' . $name . '" must be a JSON string, an array or an object.');
+    }
+    $json = json_encode($value, JSON_UNESCAPED_SLASHES);
+    if ($json === FALSE || $json === 'null') {
+      throw new \InvalidArgumentException('"' . $name . '" could not be encoded as JSON: ' . json_last_error_msg());
+    }
+    return $json;
   }
 
   /**

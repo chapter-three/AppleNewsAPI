@@ -228,9 +228,10 @@ $response = $publisherApi->post('/channels/{channel_id}/articles',
   [
     // List of files to POST
     'files' => [], // optional. A list of article assets [uri => path]
-    // JSON metadata string
-    'metadata' => $metadata, // required
-    'json' => '', // required. Apple News Native formatted JSON string.
+    // Metadata: a JSON string or an array.
+    'metadata' => ['data' => ['isPreview' => true]],
+    // The article: a JSON string, an array, or a Document object.
+    'json' => $document, // required
   ]
 );
 ```
