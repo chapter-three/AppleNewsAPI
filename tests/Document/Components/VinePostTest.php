@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\VinePost;
 /**
  * Tests for the VinePost class.
  */
-class VinePostTest extends PHPUnit_Framework_TestCase {
+class VinePostTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

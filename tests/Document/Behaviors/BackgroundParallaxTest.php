@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Behaviors\BackgroundParallax;
 /**
  * Tests for the BackgroundParallax class.
  */
-class BackgroundParallaxTest extends PHPUnit_Framework_TestCase {
+class BackgroundParallaxTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

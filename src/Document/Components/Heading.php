@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Heading.
@@ -15,13 +17,13 @@ class Heading extends Text {
   /**
    * Implements __construct().
    *
-   * @param mixed $text
+   * @param string $text
    *   Text.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($text, $identifier = NULL) {
-    return parent::__construct('heading', $text, $identifier);
+  public function __construct(string $text, string|int|null $identifier = NULL) {
+    parent::__construct('heading', $text, $identifier);
   }
 
   /**
@@ -32,7 +34,7 @@ class Heading extends Text {
    *
    * @return $this
    */
-  public function setRole($value) {
+  public function setRole(string $value): static {
     $this->validateRole($value);
     return parent::setRole($value);
   }
@@ -40,7 +42,7 @@ class Heading extends Text {
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     if (!$this->validateRole($this->role)) {
       return NULL;
     }
@@ -50,8 +52,8 @@ class Heading extends Text {
   /**
    * Validates the role attribute.
    */
-  protected function validateRole($value) {
-    if (!preg_match('/^heading[1-6]?$/', $value)) {
+  protected function validateRole(mixed $value): bool {
+    if (!is_string($value) || !preg_match('/^heading[1-6]?$/', $value)) {
       $this->triggerError('Heading not one of "heading" or "heading1" through "heading6"');
       return FALSE;
     }

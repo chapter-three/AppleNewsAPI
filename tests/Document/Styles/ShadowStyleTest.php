@@ -11,7 +11,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\ShadowStyle;
 /**
  * Tests for the ShadowStyleTest class.
  */
-class ShadowStyleTest extends PHPUnit_Framework_TestCase {
+class ShadowStyleTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -31,12 +31,22 @@ class ShadowStyleTest extends PHPUnit_Framework_TestCase {
 
     @$obj->setRadius(1000);
     $this->assertEquals($json, $obj->json());
-    @$obj->setRadius('asdf');
+    try {
+      $obj->setRadius('asdf');
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertEquals($json, $obj->json());
 
     @$obj->setOpacity(1000);
     $this->assertEquals($json, $obj->json());
-    @$obj->setOpacity('asdf');
+    try {
+      $obj->setOpacity('asdf');
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertEquals($json, $obj->json());
 
     // Optional properties.

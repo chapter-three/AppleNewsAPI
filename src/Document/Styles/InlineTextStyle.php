@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document InlineTextStyle.
@@ -15,8 +17,11 @@ use ChapterThree\AppleNewsAPI\Document;
  */
 class InlineTextStyle extends Base {
 
+  /** @var int|null */
   protected $rangeStart;
+  /** @var int|null */
   protected $rangeLength;
+  /** @var \ChapterThree\AppleNewsAPI\Document\Styles\TextStyle|string|null */
   protected $textStyle;
 
   /**
@@ -26,11 +31,11 @@ class InlineTextStyle extends Base {
    *   RangeStart.
    * @param int $range_length
    *   RangeLength.
-   * @param string|\ChapterThree\AppleNewsAPI\Document\Styles\TextStyle $text_style
+   * @param TextStyle|string $text_style
    *   Either a TextStyle object, or a string reference to one defined
    *   in $document.
    */
-  public function __construct($range_start, $range_length, $text_style) {
+  public function __construct(int $range_start, int $range_length, TextStyle|string|\Stringable $text_style) {
     $this->setRangeStart($range_start);
     $this->setRangeLength($range_length);
     $this->setTextStyle($text_style);
@@ -38,8 +43,10 @@ class InlineTextStyle extends Base {
 
   /**
    * Getter for rangeStart.
+   *
+   * @return int|null
    */
-  public function getRangeStart() {
+  public function getRangeStart(): ?int {
     return $this->rangeStart;
   }
 
@@ -51,15 +58,17 @@ class InlineTextStyle extends Base {
    *
    * @return $this
    */
-  public function setRangeStart($value) {
+  public function setRangeStart(int $value): static {
     $this->rangeStart = $value;
     return $this;
   }
 
   /**
    * Getter for rangeLength.
+   *
+   * @return int|null
    */
-  public function getRangeLength() {
+  public function getRangeLength(): ?int {
     return $this->rangeLength;
   }
 
@@ -71,15 +80,17 @@ class InlineTextStyle extends Base {
    *
    * @return $this
    */
-  public function setRangeLength($value) {
+  public function setRangeLength(int $value): static {
     $this->rangeLength = $value;
     return $this;
   }
 
   /**
    * Getter for textStyle.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\Styles\TextStyle|string|null
    */
-  public function getTextStyle() {
+  public function getTextStyle(): TextStyle|string|null {
     return $this->textStyle;
   }
 
@@ -94,20 +105,18 @@ class InlineTextStyle extends Base {
    *
    * @return $this
    */
-  public function setTextStyle($value, Document $document = NULL) {
-    $class = 'ChapterThree\AppleNewsAPI\Document\Styles\TextStyle';
+  public function setTextStyle(string|TextStyle|\Stringable $value, ?Document $document = NULL): static {
+    if (is_object($value) && !$value instanceof TextStyle) {
+      $value = static::stringFromObject($value, __METHOD__);
+    }
     if (is_string($value)) {
       // Check that value exists.
       if ($document &&
           empty($document->getTextStyles()[$value])
       ) {
-        $this->triggerError("No TextStyle \"${value}\" found.");
+        $this->triggerError("No TextStyle \"{$value}\" found.");
         return $this;
       }
-    }
-    elseif (!$value instanceof $class) {
-      $this->triggerError("Style not of class ${class}.");
-      return $this;
     }
     $this->textStyle = $value;
     return $this;
@@ -116,7 +125,7 @@ class InlineTextStyle extends Base {
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
 
     if (isset($this->rangeStart) && !isset($this->rangeLength)) {
       $msg = "If rangeStart is specified, rangeLength is required.";

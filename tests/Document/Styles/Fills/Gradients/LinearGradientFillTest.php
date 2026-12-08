@@ -14,7 +14,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop;
 /**
  * Tests for the Fill class.
  */
-class LinearGradientFillTest extends PHPUnit_Framework_TestCase {
+class LinearGradientFillTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

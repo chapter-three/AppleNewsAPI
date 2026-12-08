@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\ContentInset;
 /**
  * Tests for the ContentInset class.
  */
-class ContentInsetTest extends PHPUnit_Framework_TestCase {
+class ContentInsetTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

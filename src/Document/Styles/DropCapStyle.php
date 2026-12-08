@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document DropCapStyle.
@@ -14,12 +16,20 @@ use ChapterThree\AppleNewsAPI\Document\Base;
  */
 class DropCapStyle extends Base {
 
+  /** @var int|null */
   protected $numberOfLines;
+  /** @var int|null */
   protected $numberOfCharacters;
+  /** @var string|null */
   protected $fontName;
+  /** @var string|null */
   protected $textColor;
+  /** @var string|null */
   protected $backgroundColor;
+  /** @var int|null */
   protected $padding;
+  /** @var int|null */
+  protected $numberOfRaisedLines;
 
   /**
    * Implements __construct().
@@ -27,27 +37,33 @@ class DropCapStyle extends Base {
    * @param int $number_of_lines
    *   Text.
    */
-  public function __construct($number_of_lines) {
+  public function __construct(int $number_of_lines) {
     $this->setNumberOfLines($number_of_lines);
   }
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'numberOfCharacters',
       'fontName',
       'textColor',
       'backgroundColor',
       'padding',
+      'numberOfRaisedLines',
     ));
   }
 
   /**
    * Getter for numberOfLines.
+   *
+   * @return int|null
    */
-  public function getNumberOfLines() {
+  public function getNumberOfLines(): ?int {
     return $this->numberOfLines;
   }
 
@@ -59,15 +75,17 @@ class DropCapStyle extends Base {
    *
    * @return $this
    */
-  public function setNumberOfLines($value) {
+  public function setNumberOfLines(int $value): static {
     $this->numberOfLines = $value;
     return $this;
   }
 
   /**
    * Getter for numberOfCharacters.
+   *
+   * @return int|null
    */
-  public function getNumberOfCharacters() {
+  public function getNumberOfCharacters(): ?int {
     return $this->numberOfCharacters;
   }
 
@@ -79,15 +97,17 @@ class DropCapStyle extends Base {
    *
    * @return $this
    */
-  public function setNumberOfCharacters($value) {
+  public function setNumberOfCharacters(int $value): static {
     $this->numberOfCharacters = $value;
     return $this;
   }
 
   /**
    * Getter for fontName.
+   *
+   * @return string|null
    */
-  public function getFontName() {
+  public function getFontName(): ?string {
     return $this->fontName;
   }
 
@@ -99,15 +119,17 @@ class DropCapStyle extends Base {
    *
    * @return $this
    */
-  public function setFontName($value) {
+  public function setFontName(string $value): static {
     $this->fontName = $value;
     return $this;
   }
 
   /**
    * Getter for textColor.
+   *
+   * @return string|null
    */
-  public function getTextColor() {
+  public function getTextColor(): ?string {
     return $this->textColor;
   }
 
@@ -119,7 +141,7 @@ class DropCapStyle extends Base {
    *
    * @return $this
    */
-  public function setTextColor($value) {
+  public function setTextColor(string $value): static {
     if ($this->validateTextColor($value)) {
       $this->textColor = $value;
     }
@@ -128,8 +150,10 @@ class DropCapStyle extends Base {
 
   /**
    * Getter for backgroundColor.
+   *
+   * @return string|null
    */
-  public function getBackgroundColor() {
+  public function getBackgroundColor(): ?string {
     return $this->backgroundColor;
   }
 
@@ -141,7 +165,7 @@ class DropCapStyle extends Base {
    *
    * @return $this
    */
-  public function setBackgroundColor($value) {
+  public function setBackgroundColor(string $value): static {
     if ($this->validateBackgroundColor($value)) {
       $this->backgroundColor = $value;
     }
@@ -150,8 +174,10 @@ class DropCapStyle extends Base {
 
   /**
    * Getter for padding.
+   *
+   * @return int|null
    */
-  public function getPadding() {
+  public function getPadding(): ?int {
     return $this->padding;
   }
 
@@ -163,15 +189,37 @@ class DropCapStyle extends Base {
    *
    * @return $this
    */
-  public function setPadding($value) {
+  public function setPadding(int $value): static {
     $this->padding = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for numberOfRaisedLines.
+   *
+   * @return int|null
+   */
+  public function getNumberOfRaisedLines(): ?int {
+    return $this->numberOfRaisedLines;
+  }
+
+  /**
+   * Setter for numberOfRaisedLines.
+   *
+   * @param int $value
+   *   NumberOfRaisedLines.
+   *
+   * @return $this
+   */
+  public function setNumberOfRaisedLines(int $value): static {
+    $this->numberOfRaisedLines = $value;
     return $this;
   }
 
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid = (!isset($this->textColor) ||
         $this->validateTextColor($this->textColor)) &&
       (!isset($this->backgroundColor) ||
@@ -185,7 +233,7 @@ class DropCapStyle extends Base {
   /**
    * Validates the textColor attribute.
    */
-  protected function validateTextColor($value) {
+  protected function validateTextColor(mixed $value): bool {
     if (!$this->isHexColor($value)) {
       $this->triggerError('textColor is not valid');
       return FALSE;
@@ -196,7 +244,7 @@ class DropCapStyle extends Base {
   /**
    * Validates the backgroundColor attribute.
    */
-  protected function validateBackgroundColor($value) {
+  protected function validateBackgroundColor(mixed $value): bool {
     if (!$this->isHexColor($value)) {
       $this->triggerError('backgroundColor is not valid');
       return FALSE;

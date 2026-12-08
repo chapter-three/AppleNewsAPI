@@ -18,7 +18,7 @@ class BaseTestAttributesClass extends Base {
   /**
    * {@inheritdoc}
    */
-  public function optional() {
+  public function optional(): array {
     return array('optional');
   }
 
@@ -40,21 +40,21 @@ class BaseTestValidationClass extends Base {
   /**
    * Expose for testing.
    */
-  public static function isSupportedUnit($value) {
+  public static function isSupportedUnit(mixed $value): bool {
     return parent::isSupportedUnit($value);
   }
 
   /**
    * Expose for testing.
    */
-  public static function isUnitInterval($value) {
+  public static function isUnitInterval(mixed $value): bool {
     return parent::isUnitInterval($value);
   }
 
   /**
    * Expose for testing.
    */
-  public static function isHexColor($value) {
+  public static function isHexColor(mixed $value): bool {
     return parent::isHexColor($value);
   }
 
@@ -63,7 +63,7 @@ class BaseTestValidationClass extends Base {
 /**
  * Tests for the Base class.
  */
-class BaseTest extends PHPUnit_Framework_TestCase {
+class BaseTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -102,7 +102,7 @@ class BaseTest extends PHPUnit_Framework_TestCase {
     }
 
     foreach (array(
-        1.1, 'asdf',
+        'asdf', '1em', '-1', '1.', 'pt', TRUE, NULL,
       ) as $value
     ) {
       $this->assertEquals(FALSE,
@@ -113,6 +113,9 @@ class BaseTest extends PHPUnit_Framework_TestCase {
         0, 1, 10, 515,
         // With unit.
         '1vh', '10vw', '515vmin', '1vmax', '1gut', '1cw', '1pt',
+        '1dg', '1dm', '50pw',
+        // Fractions.
+        1.1, 12.5, '12.5', '0.5vh', '12.5pt',
       ) as $value
     ) {
       // 0 is supported

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document TextStrokeStyle.
@@ -14,21 +16,30 @@ use ChapterThree\AppleNewsAPI\Document\Base;
  */
 class TextStrokeStyle extends Base {
 
+  /** @var string|null */
   protected $color;
+  /** @var int|null */
+  protected $width;
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'color',
+      'width',
     ));
   }
 
   /**
    * Getter for color.
+   *
+   * @return string|null
    */
-  public function getColor() {
+  public function getColor(): ?string {
     return $this->color;
   }
 
@@ -40,7 +51,7 @@ class TextStrokeStyle extends Base {
    *
    * @return $this
    */
-  public function setColor($value) {
+  public function setColor(string $value): static {
     if ($this->validateColor($value)) {
       $this->color = $value;
     }
@@ -48,9 +59,31 @@ class TextStrokeStyle extends Base {
   }
 
   /**
+   * Getter for width.
+   *
+   * @return int|null
+   */
+  public function getWidth(): ?int {
+    return $this->width;
+  }
+
+  /**
+   * Setter for width.
+   *
+   * @param int $value
+   *   Width.
+   *
+   * @return $this
+   */
+  public function setWidth(int $value): static {
+    $this->width = $value;
+    return $this;
+  }
+
+  /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid = (!isset($this->color) ||
         $this->validateColor($this->color));
     if (!$valid) {
@@ -62,7 +95,7 @@ class TextStrokeStyle extends Base {
   /**
    * Validates the color attribute.
    */
-  protected function validateColor($value) {
+  protected function validateColor(mixed $value): bool {
     if (!$this->isHexColor($value)) {
       $this->triggerError('color is not valid');
       return FALSE;

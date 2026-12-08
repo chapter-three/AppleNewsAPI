@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Quote.
@@ -15,13 +17,13 @@ class Quote extends Text {
   /**
    * Implements __construct().
    *
-   * @param mixed $text
+   * @param string $text
    *   Text.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($text, $identifier = NULL) {
-    return parent::__construct('quote', $text, $identifier);
+  public function __construct(string $text, string|int|null $identifier = NULL) {
+    parent::__construct('quote', $text, $identifier);
   }
 
 }

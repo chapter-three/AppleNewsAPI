@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Behaviors\Motion;
 /**
  * Tests for the Motion class.
  */
-class MotionTest extends PHPUnit_Framework_TestCase {
+class MotionTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

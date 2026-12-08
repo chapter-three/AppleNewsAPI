@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Byline;
 /**
  * Tests for the Byline class.
  */
-class BylineTest extends PHPUnit_Framework_TestCase {
+class BylineTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

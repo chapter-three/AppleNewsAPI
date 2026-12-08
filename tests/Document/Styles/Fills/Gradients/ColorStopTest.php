@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop;
 /**
  * Tests for the Fill class.
  */
-class ColorStopTest extends PHPUnit_Framework_TestCase {
+class ColorStopTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

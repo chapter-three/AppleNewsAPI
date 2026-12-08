@@ -12,7 +12,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\TextStyle;
 /**
  * Tests for the ComponentLayout class.
  */
-class ComponentTextStyleTest extends PHPUnit_Framework_TestCase {
+class ComponentTextStyleTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -36,6 +36,23 @@ class ComponentTextStyleTest extends PHPUnit_Framework_TestCase {
     $obj->setTextAlignment('right')
       ->setLineHeight(14)
       ->setHyphenation(TRUE);
+    $this->assertJsonStringEqualsJsonString($json, $obj->json());
+
+    // Paragraph properties.
+    $obj = new ComponentTextStyle();
+    $obj->setFirstLineIndent(2)
+      ->setFontScaling(FALSE)
+      ->setHangingPunctuation(TRUE)
+      ->setParagraphSpacingAfter(10)
+      ->setParagraphSpacingBefore(12);
+    $json = '{"firstLineIndent":2,"fontScaling":false,"hangingPunctuation":true,"paragraphSpacingAfter":10,"paragraphSpacingBefore":12}';
+    $this->assertJsonStringEqualsJsonString($json, $obj->json());
+
+    // linkStyle given as an array of TextStyle properties.
+    $obj = new ComponentTextStyle();
+    $obj->setLinkStyle(['textColor' => '#FF0000', 'fontName' => 'Helvetica']);
+    $this->assertInstanceOf('ChapterThree\\AppleNewsAPI\\Document\\Styles\\TextStyle', $obj->getLinkStyle());
+    $json = '{"linkStyle":{"textColor":"#FF0000","fontName":"Helvetica"}}';
     $this->assertJsonStringEqualsJsonString($json, $obj->json());
 
   }

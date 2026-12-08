@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Caption;
 /**
  * Tests for the Caption class.
  */
-class CaptionTest extends PHPUnit_Framework_TestCase {
+class CaptionTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

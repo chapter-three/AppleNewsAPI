@@ -1,0 +1,206 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * An Apple News Document Place.
+ */
+
+namespace ChapterThree\AppleNewsAPI\Document\Components;
+
+use ChapterThree\AppleNewsAPI\Document\MapSpan;
+
+/**
+ * An Apple News Document Place.
+ *
+ * The component for adding a map with a specific point of interest.
+ *
+ * Requires Apple News Format 1.7 or later.
+ *
+ * @see https://developer.apple.com/documentation/applenewsformat/place
+ */
+class Place extends Component {
+
+  /** @var int|float|null */
+  protected $latitude;
+  /** @var int|float|null */
+  protected $longitude;
+  /** @var string|null */
+  protected $accessibilityCaption;
+  /** @var string|null */
+  protected $caption;
+  /** @var string|null */
+  protected $mapType;
+  /** @var \ChapterThree\AppleNewsAPI\Document\MapSpan|null */
+  protected $span;
+
+  /**
+   * Implements __construct().
+   *
+   * @param int|float $latitude
+   *   Latitude.
+   * @param int|float $longitude
+   *   Longitude.
+   * @param string|int|null $identifier
+   *   Identifier.
+   */
+  public function __construct(int|float $latitude, int|float $longitude, string|int|null $identifier = NULL) {
+    parent::__construct('place', $identifier);
+    $this->setLatitude($latitude);
+    $this->setLongitude($longitude);
+  }
+
+  /**
+   * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
+   */
+  protected function optional(): array {
+    return array_merge(parent::optional(), array(
+      'accessibilityCaption',
+      'caption',
+      'mapType',
+      'span',
+    ));
+  }
+
+  /**
+   * Getter for latitude.
+   *
+   * @return int|float|null
+   */
+  public function getLatitude(): int|float|null {
+    return $this->latitude;
+  }
+
+  /**
+   * Setter for latitude.
+   *
+   * @param int|float $value
+   *   Latitude.
+   *
+   * @return $this
+   */
+  public function setLatitude(int|float $value): static {
+    $this->latitude = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for longitude.
+   *
+   * @return int|float|null
+   */
+  public function getLongitude(): int|float|null {
+    return $this->longitude;
+  }
+
+  /**
+   * Setter for longitude.
+   *
+   * @param int|float $value
+   *   Longitude.
+   *
+   * @return $this
+   */
+  public function setLongitude(int|float $value): static {
+    $this->longitude = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for accessibilityCaption.
+   *
+   * @return string|null
+   */
+  public function getAccessibilityCaption(): ?string {
+    return $this->accessibilityCaption;
+  }
+
+  /**
+   * Setter for accessibilityCaption.
+   *
+   * @param string $value
+   *   AccessibilityCaption.
+   *
+   * @return $this
+   */
+  public function setAccessibilityCaption(string $value): static {
+    $this->accessibilityCaption = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for caption.
+   *
+   * @return string|null
+   */
+  public function getCaption(): ?string {
+    return $this->caption;
+  }
+
+  /**
+   * Setter for caption.
+   *
+   * @param string $value
+   *   Caption.
+   *
+   * @return $this
+   */
+  public function setCaption(string $value): static {
+    $this->caption = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for mapType.
+   *
+   * @return string|null
+   */
+  public function getMapType(): ?string {
+    return $this->mapType;
+  }
+
+  /**
+   * Setter for mapType.
+   *
+   * @param string $value
+   *   MapType.
+   *
+   * @return $this
+   */
+  public function setMapType(string $value): static {
+    if (!in_array($value, array('standard', 'hybrid', 'satellite'), TRUE)) {
+      $this->triggerError('mapType is not valid');
+    }
+    else {
+      $this->mapType = $value;
+    }
+    return $this;
+  }
+
+  /**
+   * Getter for span.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\MapSpan|null
+   */
+  public function getSpan(): ?MapSpan {
+    return $this->span;
+  }
+
+  /**
+   * Setter for span.
+   *
+   * @param \ChapterThree\AppleNewsAPI\Document\MapSpan $value
+   *   Span.
+   *
+   * @return $this
+   */
+  public function setSpan(MapSpan $value): static {
+    $this->span = $value;
+    return $this;
+  }
+
+}

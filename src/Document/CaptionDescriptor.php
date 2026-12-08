@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * Caption Descriptor referenced property.
@@ -14,41 +16,28 @@ use ChapterThree\AppleNewsAPI\Document\Components\Text;
  */
 class CaptionDescriptor extends Text {
 
-  protected $additions;
-
   /**
    * CaptionDescriptor constructor.
    *
    * @param string $text
    *   Contains the raw caption text that needs to be displayed.
    */
-  public function __construct($text) {
+  public function __construct(string $text) {
     $this->setText($text);
   }
 
   /**
    * {@inheritdoc}
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       // Note that CaptionDescriptor from Text components in that it is a
       // referenced property, not a component. Thus we mark role as optional.
       'role',
-      'additions',
     ));
   }
 
-  /**
-   * @return mixed
-   */
-  public function getAdditions() {
-    return $this->additions;
-  }
-
-  /**
-   * @param mixed $additions
-   */
-  public function setAdditions($additions) {
-    $this->additions = $additions;
-  }
 }

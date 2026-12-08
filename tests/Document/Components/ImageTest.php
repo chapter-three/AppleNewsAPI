@@ -26,7 +26,7 @@ class ImageTestClass extends Image {
 /**
  * Tests for the Image class.
  */
-class ImageTest extends PHPUnit_Framework_TestCase {
+class ImageTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

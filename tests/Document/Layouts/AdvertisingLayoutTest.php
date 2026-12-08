@@ -8,7 +8,7 @@
 use ChapterThree\AppleNewsAPI\Document\Layouts\AdvertisingLayout;
 use ChapterThree\AppleNewsAPI\Document\Margin;
 
-class AdvertisingLayoutTest extends PHPUnit_Framework_TestCase {
+class AdvertisingLayoutTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Settings properties and outputting JSON.

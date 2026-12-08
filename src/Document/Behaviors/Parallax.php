@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Parallax.
@@ -10,23 +12,26 @@ namespace ChapterThree\AppleNewsAPI\Document\Behaviors;
 /**
  * An Apple News Document Parallax.
  *
- * @property $type
  */
 class Parallax extends Behavior {
 
+  /** @var int|float|null */
   protected $factor;
 
   /**
    * Implements __construct().
    */
   public function __construct() {
-    return parent::__construct('parallax');
+    parent::__construct('parallax');
   }
 
   /**
    * {@inheritdoc}
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'factor',
     ));
@@ -34,8 +39,10 @@ class Parallax extends Behavior {
 
   /**
    * Getter for factor.
+   *
+   * @return int|float|null
    */
-  public function getFactor() {
+  public function getFactor(): int|float|null {
     return $this->factor;
   }
 
@@ -47,7 +54,7 @@ class Parallax extends Behavior {
    *
    * @return $this
    */
-  public function setFactor($value) {
+  public function setFactor(float $value): static {
     $this->factor = $value;
     return $this;
   }

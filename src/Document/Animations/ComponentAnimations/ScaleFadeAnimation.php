@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document ScaleFadeAnimation.
@@ -12,20 +14,25 @@ namespace ChapterThree\AppleNewsAPI\Document\Animations\ComponentAnimations;
  */
 class ScaleFadeAnimation extends ComponentAnimation {
 
+  /** @var int|float|null */
   protected $initialAlpha;
+  /** @var int|float|null */
   protected $initialScale;
 
   /**
    * Implements __construct().
    */
   public function __construct() {
-    return parent::__construct('scale_fade');
+    parent::__construct('scale_fade');
   }
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'initialAlpha',
       'initialScale',
@@ -34,8 +41,10 @@ class ScaleFadeAnimation extends ComponentAnimation {
 
   /**
    * Getter for initialAlpha.
+   *
+   * @return int|float|null
    */
-  public function getInitialAlpha() {
+  public function getInitialAlpha(): int|float|null {
     return $this->initialAlpha;
   }
 
@@ -47,7 +56,7 @@ class ScaleFadeAnimation extends ComponentAnimation {
    *
    * @return $this
    */
-  public function setInitialAlpha($value) {
+  public function setInitialAlpha(int|float $value): static {
     if ($this->validateInitialAlpha($value)) {
       $this->initialAlpha = $value;
     }
@@ -56,8 +65,10 @@ class ScaleFadeAnimation extends ComponentAnimation {
 
   /**
    * Getter for initialScale.
+   *
+   * @return int|float|null
    */
-  public function getInitialScale() {
+  public function getInitialScale(): int|float|null {
     return $this->initialScale;
   }
 
@@ -69,7 +80,7 @@ class ScaleFadeAnimation extends ComponentAnimation {
    *
    * @return $this
    */
-  public function setInitialScale($value) {
+  public function setInitialScale(float $value): static {
     if ($this->validateInitialScale($value)) {
       $this->initialScale = $value;
     }
@@ -79,7 +90,7 @@ class ScaleFadeAnimation extends ComponentAnimation {
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid =
       (!isset($this->initialAlpha) ||
         $this->validateInitialAlpha($this->initialAlpha)) &&
@@ -94,7 +105,7 @@ class ScaleFadeAnimation extends ComponentAnimation {
   /**
    * Validates the initialAlpha attribute.
    */
-  protected function validateInitialAlpha($value) {
+  protected function validateInitialAlpha(mixed $value): bool {
     if (!$this->isUnitInterval($value)) {
       $this->triggerError('initialAlpha is not a Unit Interval');
       return FALSE;
@@ -105,7 +116,7 @@ class ScaleFadeAnimation extends ComponentAnimation {
   /**
    * Validates the initialScale attribute.
    */
-  protected function validateInitialScale($value) {
+  protected function validateInitialScale(mixed $value): bool {
     if (!$this->isUnitInterval($value)) {
       $this->triggerError('initialScale is not a Unit Interval');
       return FALSE;

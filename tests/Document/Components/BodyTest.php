@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Body;
 /**
  * Tests for the Body class.
  */
-class BodyTest extends PHPUnit_Framework_TestCase {
+class BodyTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

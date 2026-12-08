@@ -27,7 +27,7 @@ class ComponentTestClass extends Component {
 /**
  * Tests for the Component class.
  */
-class ComponentTest extends PHPUnit_Framework_TestCase {
+class ComponentTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

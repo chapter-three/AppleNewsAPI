@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Behaviors\Parallax;
 /**
  * Tests for the Parallax class.
  */
-class ParallaxTest extends PHPUnit_Framework_TestCase {
+class ParallaxTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

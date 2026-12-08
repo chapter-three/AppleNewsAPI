@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document ColorStop.
@@ -14,7 +16,9 @@ use ChapterThree\AppleNewsAPI\Document\Base;
  */
 class ColorStop extends Base {
 
+  /** @var string|null */
   protected $color;
+  /** @var int|float|null */
   protected $location;
 
   /**
@@ -22,14 +26,17 @@ class ColorStop extends Base {
    *
    * @param string $color
    */
-  public function __construct($color) {
+  public function __construct(string $color) {
     $this->setColor($color);
   }
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'location',
     ));
@@ -37,8 +44,10 @@ class ColorStop extends Base {
 
   /**
    * Getter for color.
+   *
+   * @return string|null
    */
-  public function getColor() {
+  public function getColor(): ?string {
     return $this->color;
   }
 
@@ -52,15 +61,17 @@ class ColorStop extends Base {
    *
    * @return $this
    */
-  public function setColor($value) {
+  public function setColor(string $value): static {
     $this->color = $value;
     return $this;
   }
 
   /**
    * Getter for location.
+   *
+   * @return int|float|null
    */
-  public function getLocation() {
+  public function getLocation(): int|float|null {
     return $this->location;
   }
 
@@ -76,7 +87,7 @@ class ColorStop extends Base {
    *
    * @return $this
    */
-  public function setLocation($value) {
+  public function setLocation(float $value): static {
     $this->location = $value;
     return $this;
   }

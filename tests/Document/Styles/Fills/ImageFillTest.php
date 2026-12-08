@@ -11,7 +11,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Fills\ImageFill;
 /**
  * Tests for the Fill class.
  */
-class ImageFillTest extends PHPUnit_Framework_TestCase {
+class ImageFillTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

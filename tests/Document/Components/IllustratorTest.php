@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Illustrator;
 /**
  * Tests for the Illustrator class.
  */
-class IllustratorTest extends PHPUnit_Framework_TestCase {
+class IllustratorTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

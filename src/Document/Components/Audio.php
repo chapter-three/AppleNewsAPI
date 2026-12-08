@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Audio.
@@ -12,32 +14,40 @@ namespace ChapterThree\AppleNewsAPI\Document\Components;
  */
 abstract class Audio extends Component {
 
+  /** @var string|null */
   protected $URL;
 
+  /** @var string|null */
   protected $caption;
+  /** @var string|null */
   protected $imageURL;
+  /** @var string|null */
   protected $accessibilityCaption;
+  /** @var bool|null */
   protected $explicitContent;
 
   /**
    * Implements __construct().
    *
-   * @param mixed $role
+   * @param string $role
    *   Role.
-   * @param mixed $url
+   * @param string $url
    *   Text.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($role, $url, $identifier = NULL) {
+  public function __construct(string $role, string $url, string|int|null $identifier = NULL) {
     parent::__construct($role, $identifier);
     $this->setUrl($url);
   }
 
   /**
    * {@inheritdoc}
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'caption',
       'imageURL',
@@ -48,28 +58,32 @@ abstract class Audio extends Component {
 
   /**
    * Getter for url.
+   *
+   * @return string|null
    */
-  public function getUrl() {
+  public function getUrl(): ?string {
     return $this->URL;
   }
 
   /**
    * Setter for url.
    *
-   * @param mixed $url
+   * @param string $url
    *   Url.
    *
    * @return $this
    */
-  public function setUrl($url) {
+  public function setUrl(string $url): static {
     $this->URL = $url;
     return $this;
   }
 
   /**
    * Getter for caption.
+   *
+   * @return string|null
    */
-  public function getCaption() {
+  public function getCaption(): ?string {
     return $this->caption;
   }
 
@@ -81,15 +95,17 @@ abstract class Audio extends Component {
    *
    * @return $this
    */
-  public function setCaption($value) {
+  public function setCaption(string $value): static {
     $this->caption = (string) $value;
     return $this;
   }
 
   /**
    * Getter for imageURL.
+   *
+   * @return string|null
    */
-  public function getImageURL() {
+  public function getImageURL(): ?string {
     return $this->imageURL;
   }
 
@@ -101,15 +117,17 @@ abstract class Audio extends Component {
    *
    * @return $this
    */
-  public function setImageURL($value) {
+  public function setImageURL(string $value): static {
     $this->imageURL = (string) $value;
     return $this;
   }
 
   /**
    * Getter for accessibilityCaption.
+   *
+   * @return string|null
    */
-  public function getAccessibilityCaption() {
+  public function getAccessibilityCaption(): ?string {
     return $this->accessibilityCaption;
   }
 
@@ -121,15 +139,17 @@ abstract class Audio extends Component {
    *
    * @return $this
    */
-  public function setAccessibilityCaption($value) {
+  public function setAccessibilityCaption(string $value): static {
     $this->accessibilityCaption = (string) $value;
     return $this;
   }
 
   /**
    * Getter for explicitContent.
+   *
+   * @return bool|null
    */
-  public function getExplicitContent() {
+  public function getExplicitContent(): ?bool {
     return $this->explicitContent;
   }
 
@@ -141,7 +161,7 @@ abstract class Audio extends Component {
    *
    * @return $this
    */
-  public function setExplicitContent($value = false) {
+  public function setExplicitContent(bool $value = false): static {
     $this->explicitContent = $value;
     return $this;
   }

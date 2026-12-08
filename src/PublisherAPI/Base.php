@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * PublisherAPI Base abstract class.
@@ -14,31 +16,31 @@ namespace ChapterThree\AppleNewsAPI\PublisherAPI;
  */
 abstract class Base {
 
-  /** @var (string) PublisherAPI API Key ID. */
+  /** @var string PublisherAPI API Key ID. */
   public $api_key_id = '';
 
-  /** @var (string) PublisherAPI Secret Key. */
+  /** @var string PublisherAPI Secret Key. */
   public $api_key_secret = '';
 
-  /** @var (string) PublisherAPI Endpoint base URL. */
+  /** @var string PublisherAPI Endpoint base URL. */
   public $endpoint = '';
 
-  /** @var (object) HTTP client class. */
+  /** @var object HTTP client class. */
   public $client;
 
-  /** @var (string) Endpoint path. */
+  /** @var string Endpoint path. */
   public $path = '';
 
-  /** @var (string) HTTP Method (GET/DELETE/POST). */
+  /** @var string HTTP Method (GET/DELETE/POST). */
   public $method = '';
 
-  /** @var (array) Endpoint path variables to replace. */
+  /** @var array<string, string|int> Endpoint path variables to replace. */
   public $path_args = [];
 
-  /** @var (datetime) ISO 8601 datetime. */
+  /** @var string ISO 8601 datetime. */
   public $datetime;
 
-  /** @var (array) Valid values for resource part Content-Type. */
+  /** @var string[] Valid values for resource part Content-Type. */
   protected $valid_mimes = [
     'image/jpeg',
     'image/png',
@@ -49,9 +51,9 @@ abstract class Base {
   /**
    * Initialize variables needed in the communication with the API.
    *
-   * @param (string) $key API Key.
-   * @param (string) $secret API Secret Key.
-   * @param (string) $endpoint API endpoint URL.
+   * @param string $key API Key.
+   * @param string $secret API Secret Key.
+   * @param string $endpoint API endpoint URL.
    */
   public function __construct($key, $secret, $endpoint) {
     // Set API required variables.
@@ -67,10 +69,10 @@ abstract class Base {
   /**
    * Generate HMAC cryptographic hash.
    *
-   * @param (string) $string Message to be hashed.
-   * @param (string) $api_key_secret Shared secret key used for generating the HMAC.
+   * @param string $string Message to be hashed.
+   * @param string $api_key_secret Shared secret key used for generating the HMAC.
    *
-   * @return (string) Authorization token used in the HTTP headers.
+   * @return string Authorization token used in the HTTP headers.
    */
   final protected function hhmac($string, $api_key_secret) {
     $key = base64_decode($api_key_secret);
@@ -83,9 +85,9 @@ abstract class Base {
   /**
    * Create canonical version of the request as a byte-wise concatenation.
    *
-   * @param (string) $string String to concatenate (see POST method).
+   * @param string $string String to concatenate (see POST method).
    *
-   * @return (string) HMAC cryptographic hash
+   * @return string HMAC cryptographic hash
    */
   final protected function auth($string = '') {
     $canonical = strtoupper($this->method) . $this->path() . strval($this->datetime) . $string;
@@ -99,21 +101,21 @@ abstract class Base {
   /**
    * Setup HTTP client to make requests.
    */
-  public function setHTTPClient() {
+  public function setHTTPClient(): void {
     // Example: $this->client = new \Curl\Curl;
-    $this->triggerError('No HTTP Client found', E_USER_ERROR);
+    throw new \RuntimeException('No HTTP Client found');
   }
 
   /**
    * Generate HTTP request URL.
    *
-   * @return (string) URL to create request.
+   * @return string URL to create request.
    */
   protected function path() {
     $params = [];
     // Take arguments and pass them to the path by replacing {argument} tokens.
     foreach ($this->path_args as $argument => $value) {
-      $params["{{$argument}}"] = $value;
+      $params["{{$argument}}"] = (string) $value;
     }
     $path = str_replace(array_keys($params), array_values($params), $this->path);
     return $this->endpoint . $path;
@@ -122,15 +124,17 @@ abstract class Base {
   /**
    * Initialize variables needed to make a request.
    *
-   * @param (string) $method Request method (POST/GET/DELETE).
-   * @param (string) $path Path to API endpoint.
-   * @param (array) $path_args Endpoint path arguments to replace tokens in the path.
-   * @param (array) $data Data to pass to the endpoint.
+   * @param string $method Request method (POST/GET/DELETE).
+   * @param string $path Path to API endpoint.
+   * @param array<string, string|int> $path_args Endpoint path arguments to replace tokens in the path.
+   * @param array<string, mixed> $data Data to pass to the endpoint.
    *
    * @see PublisherAPI::post().
    */
-  protected function initVars($method, $path, Array $path_args, Array $data) {
+  protected function initVars($method, $path, array $path_args, array $data): void {
     $this->method = $method;
+    // Requests are signed with the current time, so refresh it every time.
+    $this->datetime = gmdate(\DateTime::ISO8601);
     $this->path = $path;
     $this->path_args = $path_args;
   }
@@ -138,54 +142,55 @@ abstract class Base {
   /**
    * Set HTTP headers.
    *
-   * @param (array) $headers Associative array [header field name => value].
+   * @param array<string, string|int> $headers Associative array [header field name => value].
    */
-  abstract protected function setHeaders(Array $headers = []);
+  abstract protected function setHeaders(array $headers = []): void;
 
   /**
    * Remove specified header names from HTTP request.
    *
-   * @param (array) $headers Associative array [header1, header2, ..., headerN].
+   * @param string[] $headers List of header names [header1, header2, ..., headerN].
    */
-  abstract protected function unsetHeaders(Array $headers = []);
+  abstract protected function unsetHeaders(array $headers = []): void;
 
   /**
    * Create HTTP request.
    *
-   * @param (array|string) $data Raw content of the request or associative array to pass to endpoints.
+   * @param array<string, mixed>|string $data Raw content of the request or associative array to pass to endpoints.
    *
-   * @return (object) HTTP Response object.
+   * @return mixed Decoded response body.
    */
   abstract protected function request($data);
 
   /**
    * Preprocess HTTP response.
    *
-   * @param (object) $response Structured object.
+   * @param mixed $response Decoded response body.
    *
-   * @return (object) HTTP Response object.
+   * @return mixed Decoded response body.
    */
   protected function response($response) {
     // Process responsed data.
+    return $response;
   }
 
   /**
    * Callback for successful HTTP response.
    *
-   * @param (object) $response HTTP Response object.
+   * @param mixed $response Decoded response body.
    */
-  protected function onSuccessfulResponse($response) {
+  protected function onSuccessfulResponse($response): void {
     // Perform some operations on success response.
   }
 
   /**
    * Callback for error HTTP response.
    *
-   * @param (int) $error_code HTTP status code.
-   * @param (string) $error_message HTTP status message.
-   * @param (object) $response Structured object.
+   * @param int $error_code HTTP status code.
+   * @param string $error_message HTTP status message.
+   * @param mixed $response Decoded response body.
    */
-  protected function onErrorResponse($error_code, $error_message, $response) {
+  protected function onErrorResponse($error_code, $error_message, $response): void {
     $message = print_r(
       [
         'code'      => $error_code,
@@ -200,93 +205,100 @@ abstract class Base {
   /**
    * Create GET request to a specified endpoint.
    *
-   * @param (string) $path Path to API endpoint.
-   * @param (array) $path_args Endpoint path arguments to replace tokens in the path.
-   * @param (array) $data Raw content of the request or associative array to pass to endpoints.
+   * @param string $path Path to API endpoint.
+   * @param array<string, string|int> $path_args Endpoint path arguments to replace tokens in the path.
+   * @param array<string, mixed> $data Raw content of the request or associative array to pass to endpoints.
    *
-   * @return object Preprocessed structured object.
+   * @return object|null Preprocessed structured object; NULL here, as the
+   *   request itself is made by the HTTP client subclass.
    */
-  public function get($path, Array $path_args, Array $data) {
+  public function get($path, array $path_args, array $data) {
     $this->initVars(__FUNCTION__, $path, $path_args, $data);
+    return NULL;
   }
 
   /**
    * Create POST request to a specified endpoint.
    *
-   * @param (string) $path Path to API endpoint.
-   * @param (array) $path_args Endpoint path arguments to replace tokens in the path.
-   * @param (array) $data Raw content of the request or associative array to pass to endpoints.
+   * @param string $path Path to API endpoint.
+   * @param array<string, string|int> $path_args Endpoint path arguments to replace tokens in the path.
+   * @param array<string, mixed> $data Raw content of the request or associative array to pass to endpoints.
    *
-   * @return object Preprocessed structured object.
+   * @return object|null Preprocessed structured object; NULL here, as the
+   *   request itself is made by the HTTP client subclass.
    */
-  public function post($path, Array $path_args, Array $data) {
+  public function post($path, array $path_args, array $data) {
     $this->initVars(__FUNCTION__, $path, $path_args, $data);
+    return NULL;
   }
 
   /**
    * Create DELETE request to a specified endpoint.
    *
-   * @param (string) $path Path to API endpoint.
-   * @param (array) $path_args Endpoint path arguments to replace tokens in the path.
-   * @param (array) $data Raw content of the request or associative array to pass to endpoints.
+   * @param string $path Path to API endpoint.
+   * @param array<string, string|int> $path_args Endpoint path arguments to replace tokens in the path.
+   * @param array<string, mixed> $data Raw content of the request or associative array to pass to endpoints.
    *
-   * @return object Preprocessed structured object and returns 204 No Content on success, with no response body.
+   * @return object|null Preprocessed structured object; NULL here, as the
+   *   request itself is made by the HTTP client subclass.
    */
-  public function delete($path, Array $path_args, Array $data) {
+  public function delete($path, array $path_args, array $data) {
     $this->initVars(__FUNCTION__, $path, $path_args, $data);
+    return NULL;
   }
 
   /**
    * Implements __get().
    *
-   * @param (mixed) $name Property name.
+   * @param string $name Property name.
+   *
+   * @return mixed Property value.
    */
-  public function __get($name) {
+  public function __get(string $name) {
     return $this->$name;
   }
 
   /**
    * Implements __set().
    *
-   * @param (mixed) $name Property name.
-   * @param (mixed) $value Property value. 
+   * @param string $name Property name.
+   * @param mixed $value Property value. 
    */
-  public function __set($name, $value) {
+  public function __set(string $name, $value): void {
     $this->triggerError('Undefined property via __set(): ' . $name);
-    return NULL;
   }
 
   /**
    * Implements __isset().
    *
-   * @param (mixed) $name Property name.
+   * @param string $name Property name.
    */
-  public function __isset($name) {
+  public function __isset(string $name): bool {
     return isset($this->$name);
   }
 
   /**
    * Implements __unset().
    *
-   * @param (mixed) $name Property name.
+   * @param string $name Property name.
    */
-  public function __unset($name) {
+  public function __unset(string $name): void {
     unset($this->$name);
   }
 
   /**
    * Error handler.
    *
-   * @param (string) $message Error message to display.
-   * @param (const) $message_type Predefined Constants
+   * @param string $message Error message to display.
+   * @param int $message_type Predefined Constants
    *
    * @see http://php.net/manual/en/errorfunc.constants.php
    */
-  public function triggerError($message, $message_type = E_USER_NOTICE) {
-    $debug_backtrace = debug_backtrace();
-    $trace = $debug_backtrace[0];
-    trigger_error($message . ' in ' . $trace['file'] . ' on line ' .
-      $trace['line'], $message_type);
+  public function triggerError($message, $message_type = E_USER_NOTICE): void {
+    $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);
+    $file = $trace[0]['file'] ?? 'unknown file';
+    $line = $trace[0]['line'] ?? 0;
+    trigger_error($message . ' in ' . $file . ' on line ' . $line, $message_type);
   }
 
 }

@@ -11,7 +11,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\StrokeStyle;
 /**
  * Tests for the ComponentStyle class.
  */
-class BorderTest extends PHPUnit_Framework_TestCase {
+class BorderTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

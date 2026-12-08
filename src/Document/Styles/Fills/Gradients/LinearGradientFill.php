@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document LinearGradientFill.
@@ -15,12 +17,13 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Fills;
  */
 class LinearGradientFill extends GradientFill {
 
+  /** @var int|float|null */
   protected $angle;
 
   /**
    * Implements __construct().
    *
-   * @param array|\ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop $colorStops
+   * @param \ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop[] $colorStops
    *   URL.
    */
   public function __construct(array $colorStops) {
@@ -29,8 +32,11 @@ class LinearGradientFill extends GradientFill {
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'angle'
     ));
@@ -38,8 +44,10 @@ class LinearGradientFill extends GradientFill {
 
   /**
    * Getter for angle.
+   *
+   * @return int|float|null
    */
-  public function getAngle() {
+  public function getAngle(): int|float|null {
     return $this->angle;
   }
 
@@ -56,7 +64,7 @@ class LinearGradientFill extends GradientFill {
    *
    * @return $this
    */
-  public function setAngle($value) {
+  public function setAngle(float $value): static {
     $this->angle = $value;
     return $this;
   }

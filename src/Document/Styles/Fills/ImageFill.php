@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document ImageFill.
@@ -12,9 +14,13 @@ namespace ChapterThree\AppleNewsAPI\Document\Styles\Fills;
  */
 class ImageFill extends Fill {
 
+  /** @var string|null */
   protected $URL;
+  /** @var string|null */
   protected $fillMode;
+  /** @var string|null */
   protected $verticalAlignment;
+  /** @var string|null */
   protected $horizontalAlignment;
 
   /**
@@ -23,15 +29,18 @@ class ImageFill extends Fill {
    * @param string $url
    *   URL.
    */
-  public function __construct($url) {
+  public function __construct(string $url) {
     parent::__construct('image');
     $this->setUrl($url);
   }
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'fillMode',
       'verticalAlignment',
@@ -41,8 +50,10 @@ class ImageFill extends Fill {
 
   /**
    * Getter for url.
+   *
+   * @return string|null
    */
-  public function getUrl() {
+  public function getUrl(): ?string {
     return $this->URL;
   }
 
@@ -54,15 +65,17 @@ class ImageFill extends Fill {
    *
    * @return $this
    */
-  public function setUrl($value) {
+  public function setUrl(string $value): static {
     $this->URL = $value;
     return $this;
   }
 
   /**
    * Getter for fillMode.
+   *
+   * @return string|null
    */
-  public function getFillMode() {
+  public function getFillMode(): ?string {
     return $this->fillMode;
   }
 
@@ -74,7 +87,7 @@ class ImageFill extends Fill {
    *
    * @return $this
    */
-  public function setFillMode($value) {
+  public function setFillMode(string $value): static {
     if ($this->validateFillMode($value)) {
       $this->fillMode = $value;
     }
@@ -83,8 +96,10 @@ class ImageFill extends Fill {
 
   /**
    * Getter for verticalAlignment.
+   *
+   * @return string|null
    */
-  public function getVerticalAlignment() {
+  public function getVerticalAlignment(): ?string {
     return $this->verticalAlignment;
   }
 
@@ -96,7 +111,7 @@ class ImageFill extends Fill {
    *
    * @return $this
    */
-  public function setVerticalAlignment($value) {
+  public function setVerticalAlignment(string $value): static {
     if ($this->validateVerticalAlignment($value)) {
       $this->verticalAlignment = $value;
     }
@@ -105,8 +120,10 @@ class ImageFill extends Fill {
 
   /**
    * Getter for horizontalAlignment.
+   *
+   * @return string|null
    */
-  public function getHorizontalAlignment() {
+  public function getHorizontalAlignment(): ?string {
     return $this->horizontalAlignment;
   }
 
@@ -118,7 +135,7 @@ class ImageFill extends Fill {
    *
    * @return $this
    */
-  public function setHorizontalAlignment($value) {
+  public function setHorizontalAlignment(string $value): static {
     if ($this->validateHorizontalAlignment($value)) {
       $this->horizontalAlignment = $value;
     }
@@ -128,7 +145,7 @@ class ImageFill extends Fill {
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid = (!isset($this->fillMode) ||
         $this->validateFillMode($this->fillMode)) &&
       (!isset($this->verticalAlignment) ||
@@ -144,7 +161,7 @@ class ImageFill extends Fill {
   /**
    * Validates the fillMode attribute.
    */
-  protected function validateFillMode($value) {
+  protected function validateFillMode(mixed $value): bool {
     if (!in_array($value, array(
         'fit',
         'cover',
@@ -159,7 +176,7 @@ class ImageFill extends Fill {
   /**
    * Validates the verticalAlignment attribute.
    */
-  protected function validateVerticalAlignment($value) {
+  protected function validateVerticalAlignment(mixed $value): bool {
     if (!in_array($value, array(
         'top',
         'center',
@@ -175,7 +192,7 @@ class ImageFill extends Fill {
   /**
    * Validates the horizontalAlignment attribute.
    */
-  protected function validateHorizontalAlignment($value) {
+  protected function validateHorizontalAlignment(mixed $value): bool {
     if (!in_array($value, array(
         'left',
         'center',

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * AppleNewsAPI PublisherAPI library.
@@ -19,7 +21,7 @@ namespace ChapterThree\AppleNewsAPI;
  */
 class PublisherAPI extends PublisherAPI\Curl {
 
-  /** @var (const) PublisherAPI version */
-  const VERSION = '0.3.9';
+  /** @var string PublisherAPI version */
+  const VERSION = '1.0.0';
 
 }

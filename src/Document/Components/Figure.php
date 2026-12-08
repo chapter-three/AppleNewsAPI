@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Figure.
@@ -17,10 +19,10 @@ class Figure extends ScalableImage {
    *
    * @param string $url
    *   Role.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($url, $identifier = NULL) {
+  public function __construct(string $url, string|int|null $identifier = NULL) {
     parent::__construct('figure', $url, $identifier);
   }
 

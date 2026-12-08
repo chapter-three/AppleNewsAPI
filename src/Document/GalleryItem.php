@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document GalleryItem.
@@ -12,10 +14,14 @@ namespace ChapterThree\AppleNewsAPI\Document;
  */
 class GalleryItem extends Base {
 
+  /** @var string|null */
   protected $URL;
 
+  /** @var \ChapterThree\AppleNewsAPI\Document\CaptionDescriptor|string|null */
   protected $caption;
+  /** @var string|null */
   protected $accessibilityCaption;
+  /** @var bool|null */
   protected $explicitContent;
 
   /**
@@ -24,14 +30,17 @@ class GalleryItem extends Base {
    * @param string $url
    *   URL (bundle:// format).
    */
-  public function __construct($url) {
+  public function __construct(string $url) {
     $this->setUrl($url);
   }
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'caption',
       'accessibilityCaption',
@@ -41,28 +50,32 @@ class GalleryItem extends Base {
 
   /**
    * Getter for URL.
+   *
+   * @return string|null
    */
-  public function getUrl() {
+  public function getUrl(): ?string {
     return $this->URL;
   }
 
   /**
    * Setter for URL.
    *
-   * @param string $URL
+   * @param string $url
    *   URL.
    *
    * @return $this
    */
-  public function setUrl($url) {
+  public function setUrl(string $url): static {
     $this->URL = $url;
     return $this;
   }
 
   /**
    * Getter for caption.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\CaptionDescriptor|string|null
    */
-  public function getCaption() {
+  public function getCaption(): CaptionDescriptor|string|null {
     return $this->caption;
   }
 
@@ -74,26 +87,20 @@ class GalleryItem extends Base {
    *
    * @return $this
    */
-  public function setCaption($value) {
-    $class = CaptionDescriptor::class;
-    if (is_object($value)) {
-      if ($value instanceof $class) {
-        $this->caption = $value;
-      }
-      else {
-        $this->triggerError("Caption not of class ${class}.");
-      }
+  public function setCaption(string|CaptionDescriptor|\Stringable $value): static {
+    if (is_object($value) && !$value instanceof CaptionDescriptor) {
+      $value = static::stringFromObject($value, __METHOD__);
     }
-    else {
-      $this->caption = (string) $value;
-    }
+    $this->caption = $value;
     return $this;
   }
 
   /**
    * Getter for accessibilityCaption.
+   *
+   * @return string|null
    */
-  public function getAccessibilityCaption() {
+  public function getAccessibilityCaption(): ?string {
     return $this->accessibilityCaption;
   }
 
@@ -105,15 +112,17 @@ class GalleryItem extends Base {
    *
    * @return $this
    */
-  public function setAccessibilityCaption($value) {
+  public function setAccessibilityCaption(string $value): static {
     $this->accessibilityCaption = (string) $value;
     return $this;
   }
 
   /**
    * Getter for explicitContent.
+   *
+   * @return bool|null
    */
-  public function getExplicitContent() {
+  public function getExplicitContent(): ?bool {
     return $this->explicitContent;
   }
 
@@ -125,7 +134,7 @@ class GalleryItem extends Base {
    *
    * @return $this
    */
-  public function setExplicitContent($value) {
+  public function setExplicitContent(bool $value): static {
     $this->explicitContent = $value;
     return $this;
   }

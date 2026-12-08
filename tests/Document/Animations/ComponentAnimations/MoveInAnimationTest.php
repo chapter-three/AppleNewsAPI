@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Animations\ComponentAnimations\MoveInAnim
 /**
  * Tests for the MoveInAnimation class.
  */
-class MoveInAnimationTest extends PHPUnit_Framework_TestCase {
+class MoveInAnimationTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

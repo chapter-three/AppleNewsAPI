@@ -1,0 +1,10 @@
+parameters:
+    level: max
+    paths:
+        - src
+    phpVersion:
+        min: 80300
+        max: 80500
+    # Setters accept loosely typed input and validate it at runtime, so PHPDoc
+    # types cannot be taken as guarantees.
+    treatPhpDocTypesAsCertain: false

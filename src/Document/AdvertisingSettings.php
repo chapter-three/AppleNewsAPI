@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * Apple News Document Advertising Settings.
@@ -10,11 +12,16 @@ use ChapterThree\AppleNewsAPI\Document\Layouts\AdvertisingLayout;
 
 /**
  * Apple News Document Advertising Settings.
+ *
+ * @deprecated Deprecated by Apple: advertisement settings are now controlled in News Publisher.
  */
 class AdvertisingSettings extends Base {
 
+  /** @var string|null */
   protected $bannerType;
+  /** @var int|null */
   protected $frequency;
+  /** @var \ChapterThree\AppleNewsAPI\Document\Layouts\AdvertisingLayout|null */
   protected $layout;
 
   const BANNER_TYPE_ANY = 'any';
@@ -24,8 +31,11 @@ class AdvertisingSettings extends Base {
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'bannerType',
       'frequency',
@@ -35,8 +45,10 @@ class AdvertisingSettings extends Base {
 
   /**
    * Getter for bannerType.
+   *
+   * @return string|null
    */
-  public function getBannerType() {
+  public function getBannerType(): ?string {
     return $this->bannerType;
   }
 
@@ -49,7 +61,7 @@ class AdvertisingSettings extends Base {
    *
    * @return $this
    */
-  public function setBannerType($bannerType) {
+  public function setBannerType(string $bannerType): static {
     if (!in_array($bannerType, [
         self::BANNER_TYPE_ANY,
         self::BANNER_TYPE_DOUBLE,
@@ -66,8 +78,10 @@ class AdvertisingSettings extends Base {
 
   /**
    * Getter for frequency.
+   *
+   * @return int|null
    */
-  public function getFrequency() {
+  public function getFrequency(): ?int {
     return $this->frequency;
   }
 
@@ -80,7 +94,7 @@ class AdvertisingSettings extends Base {
    *
    * @return $this
    */
-  public function setFrequency($frequency) {
+  public function setFrequency(int $frequency): static {
     if ($frequency >= 0 && $frequency <= 10) {
       $this->frequency = $frequency;
     }
@@ -92,8 +106,10 @@ class AdvertisingSettings extends Base {
 
   /**
    * Getter for layout.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\Layouts\AdvertisingLayout|null
    */
-  public function getLayout() {
+  public function getLayout(): ?AdvertisingLayout {
     return $this->layout;
   }
 
@@ -105,7 +121,7 @@ class AdvertisingSettings extends Base {
    *
    * @return $this
    */
-  public function setLayout(AdvertisingLayout $layout) {
+  public function setLayout(AdvertisingLayout $layout): static {
     $this->layout = $layout;
     return $this;
   }

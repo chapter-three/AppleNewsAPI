@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Tweet;
 /**
  * Tests for the Tweet class.
  */
-class TweetTest extends PHPUnit_Framework_TestCase {
+class TweetTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

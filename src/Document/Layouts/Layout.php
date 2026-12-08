@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Layout.
@@ -14,10 +16,14 @@ use ChapterThree\AppleNewsAPI\Document\Base;
  */
 class Layout extends Base {
 
+  /** @var int|null */
   protected $columns;
+  /** @var int|null */
   protected $width;
 
+  /** @var int|null */
   protected $margin;
+  /** @var int|null */
   protected $gutter;
 
   /**
@@ -28,15 +34,18 @@ class Layout extends Base {
    * @param int $width
    *   Width.
    */
-  public function __construct($columns, $width) {
+  public function __construct(int $columns, int $width) {
     $this->setColumns($columns);
     $this->setWidth($width);
   }
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'margin',
       'gutter',
@@ -45,8 +54,10 @@ class Layout extends Base {
 
   /**
    * Getter for columns.
+   *
+   * @return int|null
    */
-  public function getColumns() {
+  public function getColumns(): ?int {
     return $this->columns;
   }
 
@@ -58,15 +69,17 @@ class Layout extends Base {
    *
    * @return $this
    */
-  public function setColumns($value) {
+  public function setColumns(int $value): static {
     $this->columns = $value;
     return $this;
   }
 
   /**
    * Getter for width.
+   *
+   * @return int|null
    */
-  public function getWidth() {
+  public function getWidth(): ?int {
     return $this->width;
   }
 
@@ -78,15 +91,17 @@ class Layout extends Base {
    *
    * @return $this
    */
-  public function setWidth($value) {
+  public function setWidth(int $value): static {
     $this->width = $value;
     return $this;
   }
 
   /**
    * Getter for margin.
+   *
+   * @return int|null
    */
-  public function getMargin() {
+  public function getMargin(): ?int {
     return $this->margin;
   }
 
@@ -98,15 +113,17 @@ class Layout extends Base {
    *
    * @return $this
    */
-  public function setMargin($value) {
+  public function setMargin(int $value): static {
     $this->margin = $value;
     return $this;
   }
 
   /**
    * Getter for gutter.
+   *
+   * @return int|null
    */
-  public function getGutter() {
+  public function getGutter(): ?int {
     return $this->gutter;
   }
 
@@ -118,7 +135,7 @@ class Layout extends Base {
    *
    * @return $this
    */
-  public function setGutter($value) {
+  public function setGutter(int $value): static {
     $this->gutter = $value;
     return $this;
   }

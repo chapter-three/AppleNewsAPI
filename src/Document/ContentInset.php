@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document ContentInset.
@@ -12,15 +14,22 @@ namespace ChapterThree\AppleNewsAPI\Document;
  */
 class ContentInset extends Base {
 
+  /** @var mixed */
   protected $top;
+  /** @var mixed */
   protected $right;
+  /** @var mixed */
   protected $bottom;
+  /** @var mixed */
   protected $left;
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'top',
       'right',
@@ -31,8 +40,10 @@ class ContentInset extends Base {
 
   /**
    * Getter for top.
+   *
+   * @return mixed
    */
-  public function getTop() {
+  public function getTop(): mixed {
     return $this->top;
   }
 
@@ -44,15 +55,17 @@ class ContentInset extends Base {
    *
    * @return $this
    */
-  public function setTop($top) {
+  public function setTop(bool $top): static {
     $this->top = $top;
     return $this;
   }
 
   /**
    * Getter for right.
+   *
+   * @return mixed
    */
-  public function getRight() {
+  public function getRight(): mixed {
     return $this->right;
   }
 
@@ -64,15 +77,17 @@ class ContentInset extends Base {
    *
    * @return $this
    */
-  public function setRight($right) {
+  public function setRight(bool $right): static {
     $this->right = $right;
     return $this;
   }
 
   /**
    * Getter for bottom.
+   *
+   * @return mixed
    */
-  public function getBottom() {
+  public function getBottom(): mixed {
     return $this->bottom;
   }
 
@@ -84,15 +99,17 @@ class ContentInset extends Base {
    *
    * @return $this
    */
-  public function setBottom($bottom) {
+  public function setBottom(bool $bottom): static {
     $this->bottom = $bottom;
     return $this;
   }
 
   /**
    * Getter for left.
+   *
+   * @return mixed
    */
-  public function getLeft() {
+  public function getLeft(): mixed {
     return $this->left;
   }
 
@@ -104,7 +121,7 @@ class ContentInset extends Base {
    *
    * @return $this
    */
-  public function setLeft($left) {
+  public function setLeft(bool $left): static {
     $this->left = $left;
     return $this;
   }

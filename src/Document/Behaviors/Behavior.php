@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Behavior.
@@ -12,26 +14,28 @@ use ChapterThree\AppleNewsAPI\Document\Base;
 /**
  * An Apple News Document Behavior.
  *
- * @property $type
  */
 abstract class Behavior extends Base {
 
+  /** @var string|null */
   protected $type;
 
   /**
    * Implements __construct().
    *
-   * @param bool $type
+   * @param string $type
    *   Type.
    */
-  public function __construct($type) {
+  public function __construct(string $type) {
     $this->setType($type);
   }
 
   /**
    * Getter for type.
+   *
+   * @return string|null
    */
-  public function getType() {
+  public function getType(): ?string {
     return $this->type;
   }
 
@@ -40,12 +44,12 @@ abstract class Behavior extends Base {
    *
    * Concrete classes are expected to set this explicitly.
    *
-   * @param bool $value
+   * @param string $value
    *   Type.
    *
    * @return $this
    */
-  protected function setType($value) {
+  protected function setType($value): static {
     $this->type = $value;
     return $this;
   }

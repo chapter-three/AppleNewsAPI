@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\FacebookPost;
 /**
  * Tests for the FacebookPost class.
  */
-class FacebookPostTest extends PHPUnit_Framework_TestCase {
+class FacebookPostTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

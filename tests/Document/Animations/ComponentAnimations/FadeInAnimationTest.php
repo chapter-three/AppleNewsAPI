@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Animations\ComponentAnimations\FadeInAnim
 /**
  * Tests for the FadeInAnimation class.
  */
-class FadeInAnimationTest extends PHPUnit_Framework_TestCase {
+class FadeInAnimationTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -23,7 +23,12 @@ class FadeInAnimationTest extends PHPUnit_Framework_TestCase {
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());
 
     // Test validation.
-    @$obj->setInitialAlpha('random');
+    try {
+      $obj->setInitialAlpha('random');
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());
     @$obj->setInitialAlpha(1.2);
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());

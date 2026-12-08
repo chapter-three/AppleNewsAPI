@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Animations\ComponentAnimations\ScaleFadeA
 /**
  * Tests for the ScaleFadeAnimation class.
  */
-class ScaleFadeAnimationTest extends PHPUnit_Framework_TestCase {
+class ScaleFadeAnimationTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -23,11 +23,21 @@ class ScaleFadeAnimationTest extends PHPUnit_Framework_TestCase {
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());
 
     // Test validation.
-    @$obj->setInitialAlpha('random');
+    try {
+      $obj->setInitialAlpha('random');
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());
     @$obj->setInitialAlpha(1.2);
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());
-    @$obj->setInitialScale('random');
+    try {
+      $obj->setInitialScale('random');
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());
     @$obj->setInitialScale(1.2);
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());

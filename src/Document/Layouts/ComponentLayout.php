@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document ComponentLayout.
@@ -10,26 +12,49 @@ namespace ChapterThree\AppleNewsAPI\Document\Layouts;
 use ChapterThree\AppleNewsAPI\Document\Base;
 use ChapterThree\AppleNewsAPI\Document\Margin;
 use ChapterThree\AppleNewsAPI\Document\ContentInset;
+use ChapterThree\AppleNewsAPI\Document\Conditionals\Conditional;
 
 /**
  * An Apple News Document ComponentLayout.
  */
 class ComponentLayout extends Base {
 
+  /** @var int|null */
   protected $columnStart;
+  /** @var int|null */
   protected $columnSpan;
+  /** @var \ChapterThree\AppleNewsAPI\Document\Margin|int|null */
   protected $margin;
+  /** @var \ChapterThree\AppleNewsAPI\Document\ContentInset|bool|null */
   protected $contentInset;
+  /** @var bool|string|null */
   protected $ignoreDocumentMargin;
+  /** @var bool|string|null */
   protected $ignoreDocumentGutter;
+  /** @var string|int|float|null */
   protected $minimumHeight;
+  /** @var string|int|float|null */
   protected $maximumContentWidth;
+  /** @var string|null */
   protected $horizontalContentAlignment;
+  /** @var \ChapterThree\AppleNewsAPI\Document\Conditionals\Conditional[]|null */
+  protected $conditional;
+  /** @var bool|string|null */
+  protected $ignoreViewportPadding;
+  /** @var string|int|float|null */
+  protected $minimumWidth;
+  /** @var string|int|float|null */
+  protected $maximumWidth;
+  /** @var string|\ChapterThree\AppleNewsAPI\Document\Layouts\Padding|int|float|null */
+  protected $padding;
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'columnStart',
       'columnSpan',
@@ -39,14 +64,21 @@ class ComponentLayout extends Base {
       'ignoreDocumentGutter',
       'minimumHeight',
       'maximumContentWidth',
-      'horizontalContentAlignment'
+      'horizontalContentAlignment',
+      'conditional',
+      'ignoreViewportPadding',
+      'minimumWidth',
+      'maximumWidth',
+      'padding',
     ));
   }
 
   /**
    * Getter for columnStart.
+   *
+   * @return int|null
    */
-  public function getColumnStart() {
+  public function getColumnStart(): ?int {
     return $this->columnStart;
   }
 
@@ -58,15 +90,17 @@ class ComponentLayout extends Base {
    *
    * @return $this
    */
-  public function setColumnStart($value) {
+  public function setColumnStart(int $value): static {
     $this->columnStart = $value;
     return $this;
   }
 
   /**
    * Getter for columnSpan.
+   *
+   * @return int|null
    */
-  public function getColumnSpan() {
+  public function getColumnSpan(): ?int {
     return $this->columnSpan;
   }
 
@@ -78,15 +112,17 @@ class ComponentLayout extends Base {
    *
    * @return $this
    */
-  public function setColumnSpan($value) {
+  public function setColumnSpan(int $value): static {
     $this->columnSpan = $value;
     return $this;
   }
 
   /**
    * Getter for margin.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\Margin|int|null
    */
-  public function getMargin() {
+  public function getMargin(): Margin|int|null {
     return $this->margin;
   }
 
@@ -98,20 +134,17 @@ class ComponentLayout extends Base {
    *
    * @return $this
    */
-  public function setMargin($value) {
-    if (is_object($value) && !$value instanceof Margin) {
-      $this->triggerError('Object not of type Margin');
-    }
-    else {
-      $this->margin = $value;
-    }
+  public function setMargin(int|Margin $value): static {
+    $this->margin = $value;
     return $this;
   }
 
   /**
    * Getter for contentInset.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\ContentInset|bool|null
    */
-  public function getContentInset() {
+  public function getContentInset(): ContentInset|bool|null {
     return $this->contentInset;
   }
 
@@ -122,33 +155,32 @@ class ComponentLayout extends Base {
    *   ContentInset.
    *
    * @return $this
+   *
+   * @deprecated No longer part of Apple News Format; use setPadding().
    */
-  public function setContentInset($value) {
-    if (is_object($value) && !$value instanceof ContentInset) {
-      $this->triggerError('Object not of type ContentInset');
-    }
-    else {
-      $this->contentInset = $value;
-    }
+  public function setContentInset(bool|ContentInset $value): static {
+    $this->contentInset = $value;
     return $this;
   }
 
   /**
    * Getter for ignoreDocumentMargin.
+   *
+   * @return bool|string|null
    */
-  public function getIgnoreDocumentMargin() {
+  public function getIgnoreDocumentMargin(): string|bool|null {
     return $this->ignoreDocumentMargin;
   }
 
   /**
    * Setter for ignoreDocumentMargin.
    *
-   * @param float $value
+   * @param bool|string $value
    *   IgnoreDocumentMargin.
    *
    * @return $this
    */
-  public function setIgnoreDocumentMargin($value = TRUE) {
+  public function setIgnoreDocumentMargin(bool|string $value = TRUE): static {
     if ($this->validateIgnoreDocumentMargin($value)) {
       $this->ignoreDocumentMargin = $value;
     }
@@ -157,20 +189,22 @@ class ComponentLayout extends Base {
 
   /**
    * Getter for ignoreDocumentGutter.
+   *
+   * @return bool|string|null
    */
-  public function getIgnoreDocumentGutter() {
+  public function getIgnoreDocumentGutter(): string|bool|null {
     return $this->ignoreDocumentGutter;
   }
 
   /**
    * Setter for ignoreDocumentGutter.
    *
-   * @param float $value
+   * @param bool|string $value
    *   IgnoreDocumentGutter.
    *
    * @return $this
    */
-  public function setIgnoreDocumentGutter($value = TRUE) {
+  public function setIgnoreDocumentGutter(bool|string $value = TRUE): static {
     if ($this->validateIgnoreDocumentGutter($value)) {
       $this->ignoreDocumentGutter = $value;
     }
@@ -179,20 +213,22 @@ class ComponentLayout extends Base {
 
   /**
    * Getter for minimumHeight.
+   *
+   * @return string|int|float|null
    */
-  public function getMinimumHeight() {
+  public function getMinimumHeight(): string|int|float|null {
     return $this->minimumHeight;
   }
 
   /**
    * Setter for minimumHeight.
    *
-   * @param int|string $value
+   * @param int|float|string $value
    *   MinimumHeight.
    *
    * @return $this
    */
-  public function setMinimumHeight($value) {
+  public function setMinimumHeight(int|float|string $value): static {
     if ($this->validateMinimumHeight($value)) {
       $this->minimumHeight = $value;
     }
@@ -201,20 +237,22 @@ class ComponentLayout extends Base {
 
   /**
    * Getter for maximumContentWidth.
+   *
+   * @return string|int|float|null
    */
-  public function getMaximumContentWidth() {
+  public function getMaximumContentWidth(): string|int|float|null {
     return $this->maximumContentWidth;
   }
 
   /**
    * Setter for maximumContentWidth.
    *
-   * @param int|string $value
+   * @param int|float|string $value
    *   maximumContentWidth.
    *
    * @return $this
    */
-  public function setMaximumContentWidth($value) {
+  public function setMaximumContentWidth(int|float|string $value): static {
     if ($this->validateMaximumContentWidth($value)) {
       $this->maximumContentWidth = $value;
     }
@@ -223,8 +261,10 @@ class ComponentLayout extends Base {
 
   /**
    * Getter for horizontalContentAlignment.
+   *
+   * @return string|null
    */
-  public function getHorizontalContentAlignment() {
+  public function getHorizontalContentAlignment(): ?string {
     return $this->horizontalContentAlignment;
   }
 
@@ -236,7 +276,7 @@ class ComponentLayout extends Base {
    *
    * @return $this
    */
-  public function setHorizontalContentAlignment($value = 'center') {
+  public function setHorizontalContentAlignment(string $value = 'center'): static {
     if ($this->validateHorizontalContentAlignment($value)) {
       $this->horizontalContentAlignment = $value;
     }
@@ -244,9 +284,143 @@ class ComponentLayout extends Base {
   }
 
   /**
+   * Getter for conditional.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\Conditionals\Conditional[]|null
+   */
+  public function getConditional(): ?array {
+    return $this->conditional;
+  }
+
+  /**
+   * Setter for conditional.
+   *
+   * @param \ChapterThree\AppleNewsAPI\Document\Conditionals\Conditional|\ChapterThree\AppleNewsAPI\Document\Conditionals\Conditional[] $value
+   *   One conditional object or an array of them.
+   *
+   * @return $this
+   */
+  public function setConditional(Conditional|array $value): static {
+    $this->conditional = array();
+    foreach (is_array($value) ? $value : [$value] as $item) {
+      $this->addConditional($item);
+    }
+    return $this;
+  }
+
+  /**
+   * Adds an item to conditional.
+   *
+   * @param \ChapterThree\AppleNewsAPI\Document\Conditionals\Conditional $value
+   *   Conditional.
+   *
+   * @return $this
+   */
+  public function addConditional(Conditional $value): static {
+    $this->conditional[] = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for ignoreViewportPadding.
+   *
+   * @return bool|string|null
+   */
+  public function getIgnoreViewportPadding(): string|bool|null {
+    return $this->ignoreViewportPadding;
+  }
+
+  /**
+   * Setter for ignoreViewportPadding.
+   *
+   * @param bool|string $value
+   *   IgnoreViewportPadding.
+   *
+   * @return $this
+   */
+  public function setIgnoreViewportPadding(bool|string $value): static {
+    if (!is_bool($value) && !in_array($value, array('none', 'left', 'right', 'both'), TRUE)) {
+      $this->triggerError('ignoreViewportPadding is not valid');
+    }
+    else {
+      $this->ignoreViewportPadding = $value;
+    }
+    return $this;
+  }
+
+  /**
+   * Getter for minimumWidth.
+   *
+   * @return string|int|float|null
+   */
+  public function getMinimumWidth(): string|int|float|null {
+    return $this->minimumWidth;
+  }
+
+  /**
+   * Setter for minimumWidth.
+   *
+   * @param int|float|string $value
+   *   MinimumWidth.
+   *
+   * @return $this
+   */
+  public function setMinimumWidth(int|float|string $value): static {
+    $this->minimumWidth = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for maximumWidth.
+   *
+   * @return string|int|float|null
+   */
+  public function getMaximumWidth(): string|int|float|null {
+    return $this->maximumWidth;
+  }
+
+  /**
+   * Setter for maximumWidth.
+   *
+   * @param int|float|string $value
+   *   MaximumWidth.
+   *
+   * @return $this
+   */
+  public function setMaximumWidth(int|float|string $value): static {
+    $this->maximumWidth = $value;
+    return $this;
+  }
+
+  /**
+   * Getter for padding.
+   *
+   * @return string|\ChapterThree\AppleNewsAPI\Document\Layouts\Padding|int|float|null
+   */
+  public function getPadding(): Padding|string|int|float|null {
+    return $this->padding;
+  }
+
+  /**
+   * Setter for padding.
+   *
+   * @param \ChapterThree\AppleNewsAPI\Document\Layouts\Padding|string|float $value
+   *   Padding.
+   *
+   * @return $this
+   */
+  public function setPadding(Padding|string|float|\Stringable $value): static {
+    if (is_object($value) && !$value instanceof Padding) {
+      $value = static::stringFromObject($value, __METHOD__);
+    }
+    $this->padding = $value;
+    return $this;
+  }
+
+  /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid = (!isset($this->ignoreDocumentMargin) ||
         $this->validateIgnoreDocumentMargin($this->ignoreDocumentMargin)) &&
       (!isset($this->ignoreDocumentGutter) ||
@@ -262,7 +436,7 @@ class ComponentLayout extends Base {
   /**
    * Validates the ignoreDocumentMargin attribute.
    */
-  protected function validateIgnoreDocumentMargin($value) {
+  protected function validateIgnoreDocumentMargin(mixed $value): bool {
     if (!is_bool($value) &&
         !in_array($value, ['none', 'left', 'right', 'both'])
     ) {
@@ -275,7 +449,7 @@ class ComponentLayout extends Base {
   /**
    * Validates the ignoreDocumentGutter attribute.
    */
-  protected function validateIgnoreDocumentGutter($value) {
+  protected function validateIgnoreDocumentGutter(mixed $value): bool {
     if (!is_bool($value) &&
         !in_array($value, ['none', 'left', 'right', 'both'])
     ) {
@@ -288,7 +462,7 @@ class ComponentLayout extends Base {
   /**
    * Validates the minimumHeight attribute.
    */
-  protected function validateMinimumHeight($value) {
+  protected function validateMinimumHeight(mixed $value): bool {
     if (!is_int($value) &&
         !$this->isSupportedUnit($value)
     ) {
@@ -301,7 +475,7 @@ class ComponentLayout extends Base {
   /**
    * Validates the maximumContentWidth attribute.
    */
-  protected function validateMaximumContentWidth($value) {
+  protected function validateMaximumContentWidth(mixed $value): bool {
     if (!is_int($value) &&
         !$this->isSupportedUnit($value)
     ) {
@@ -314,7 +488,7 @@ class ComponentLayout extends Base {
   /**
    * Validates the horizontalContentAlignment attribute.
    */
-  protected function validateHorizontalContentAlignment($value) {
+  protected function validateHorizontalContentAlignment(mixed $value): bool {
     if (!in_array($value, ['center', 'left', 'right'])) {
       $this->triggerError('horizontalContentAlignment is not valid');
       return FALSE;

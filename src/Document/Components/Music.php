@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Music.
@@ -15,12 +17,12 @@ class Music extends Audio {
   /**
    * Implements __construct().
    *
-   * @param mixed $url
+   * @param string $url
    *   URL.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($url, $identifier = NULL) {
+  public function __construct(string $url, string|int|null $identifier = NULL) {
     parent::__construct('music', $url, $identifier);
   }
 

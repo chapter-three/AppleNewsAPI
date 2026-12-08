@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Container.
@@ -15,11 +17,11 @@ class Container extends ComponentNested {
   /**
    * Implements __construct().
    *
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($identifier = NULL, $role = NULL) {
-    return parent::__construct('container', $identifier);
+  public function __construct(string|int|null $identifier = NULL) {
+    parent::__construct('container', $identifier);
   }
 
 }

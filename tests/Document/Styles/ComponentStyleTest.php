@@ -12,7 +12,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Fills\ImageFill;
 /**
  * Tests for the ComponentStyle class.
  */
-class ComponentStyleTest extends PHPUnit_Framework_TestCase {
+class ComponentStyleTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

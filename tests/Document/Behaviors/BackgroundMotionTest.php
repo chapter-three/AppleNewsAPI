@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Behaviors\BackgroundMotion;
 /**
  * Tests for the BackgroundMotion class.
  */
-class BackgroundMotionTest extends PHPUnit_Framework_TestCase {
+class BackgroundMotionTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

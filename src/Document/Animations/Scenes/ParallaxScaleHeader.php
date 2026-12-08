@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document ParallaxScaleHeader.
@@ -12,7 +14,6 @@ use ChapterThree\AppleNewsAPI\Document\Base;
 /**
  * An Apple News Document ParallaxScaleHeader.
  *
- * @property $type
  */
 class ParallaxScaleHeader extends Scene {
 

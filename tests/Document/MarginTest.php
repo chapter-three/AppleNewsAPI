@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Margin;
 /**
  * Tests for the Margin class.
  */
-class MarginTest extends PHPUnit_Framework_TestCase {
+class MarginTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

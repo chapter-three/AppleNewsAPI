@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document GradientFill.
@@ -15,6 +17,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Fills;
  */
 abstract class GradientFill extends Fills\Fill {
 
+  /** @var \ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop[]|null */
   protected $colorStops;
 
   /**
@@ -22,30 +25,32 @@ abstract class GradientFill extends Fills\Fill {
    *
    * @param string $type
    *   The type of gradient; e.g., linear_gradient.
-   * @param array|\ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop $color_stops
+   * @param \ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop[] $color_stops
    *   URL.
    */
-  public function __construct($type, array $color_stops) {
+  public function __construct(string $type, array $color_stops) {
     parent::__construct($type);
     $this->setColorStops($color_stops);
   }
 
   /**
    * Getter for url.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop[]|null
    */
-  public function getColorStops() {
+  public function getColorStops(): ?array {
     return $this->colorStops;
   }
 
   /**
    * Setter for url.
    *
-   * @param array|\ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop $items
+   * @param \ChapterThree\AppleNewsAPI\Document\Styles\Fills\Gradients\ColorStop[] $items
    *   An array of color stops. Each stop sets a color and percentage.
    *
    * @return $this
    */
-  public function setColorStops(array $items) {
+  public function setColorStops(array $items): static {
     if (isset($items[0]) &&
         is_object($items[0]) &&
         !$items[0] instanceof Fills\Gradients\ColorStop

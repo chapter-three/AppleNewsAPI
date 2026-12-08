@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News component offset.
@@ -31,13 +33,13 @@ class Offset extends Base {
   /**
    * Implements __construct().
    *
-   * @param int $x
+   * @param int|float $x
    *   X offset.
    *
-   * @param int $y
+   * @param int|float $y
    *   Y offset.
    */
-  public function __construct($x, $y) {
+  public function __construct(int|float $x, int|float $y) {
     $this->setX($x);
     $this->setY($y);
   }
@@ -47,19 +49,23 @@ class Offset extends Base {
    *
    * @return float
    */
-  public function getX() {
+  public function getX(): int|float|null {
     return $this->x;
   }
 
   /**
    * Sets x
    *
-   * @param float $x
+   * @param int|float $x
+   *   X.
+   *
+   * @return $this
    */
-  public function setX($x) {
+  public function setX(int|float $x): static {
     if ($this->validateOffset($x)) {
       $this->x = round($x, 1);
     }
+    return $this;
   }
 
   /**
@@ -67,19 +73,23 @@ class Offset extends Base {
    *
    * @return float
    */
-  public function getY() {
+  public function getY(): int|float|null {
     return $this->y;
   }
 
   /**
    * Sets y
    *
-   * @param float $y
+   * @param int|float $y
+   *   Y.
+   *
+   * @return $this
    */
-  public function setY($y) {
+  public function setY(int|float $y): static {
     if ($this->validateOffset($y)) {
       $this->y = round($y, 1);
     }
+    return $this;
   }
 
   /**
@@ -89,7 +99,7 @@ class Offset extends Base {
    *
    * @return bool
    */
-  protected function validateOffset($value) {
+  protected function validateOffset(mixed $value): bool {
     return is_numeric($value) && $value >= -50 && $value <= 50;
   }
 }

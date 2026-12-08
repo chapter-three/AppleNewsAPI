@@ -11,7 +11,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Header;
 /**
  * Tests for the Header class.
  */
-class HeaderTest extends PHPUnit_Framework_TestCase {
+class HeaderTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

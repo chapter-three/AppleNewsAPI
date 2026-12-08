@@ -12,7 +12,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Body;
 /**
  * Tests for the Container class.
  */
-class ContainerTest extends PHPUnit_Framework_TestCase {
+class ContainerTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

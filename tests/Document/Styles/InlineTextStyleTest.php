@@ -13,7 +13,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\TextStyle;
 /**
  * Tests for the TextStrokeStyle class.
  */
-class InlineTextStyleTest extends PHPUnit_Framework_TestCase {
+class InlineTextStyleTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

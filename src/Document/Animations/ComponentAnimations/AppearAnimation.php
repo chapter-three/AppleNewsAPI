@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document AppearAnimation.
@@ -16,7 +18,7 @@ class AppearAnimation extends ComponentAnimation {
    * Implements __construct().
    */
   public function __construct() {
-    return parent::__construct('appear');
+    parent::__construct('appear');
   }
 
 }

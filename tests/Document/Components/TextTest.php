@@ -29,7 +29,7 @@ class TextTestClass extends Text {
 /**
  * Tests for the Text class.
  */
-class TextTest extends PHPUnit_Framework_TestCase {
+class TextTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

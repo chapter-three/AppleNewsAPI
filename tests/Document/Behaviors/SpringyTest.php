@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Behaviors\Springy;
 /**
  * Tests for the Springy class.
  */
-class SpringyTest extends PHPUnit_Framework_TestCase {
+class SpringyTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

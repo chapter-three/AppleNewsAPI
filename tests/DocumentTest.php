@@ -13,22 +13,14 @@ use ChapterThree\AppleNewsAPI\Document\Styles\ComponentTextStyle;
 /**
  * Tests using Document class.
  */
-class DocumentTest extends PHPUnit_Framework_TestCase {
-
-  /**
-   * Test missing required properties when casting to json string.
-   */
-  public function testJsonRequired() {
-
-    // @todo When an for instance ComponentTextStyle adds a new DropCapStyle()
-    // without the required numberOfLines property, no error is thrown in
-    // Base::__toString().
-  }
+class DocumentTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
    *
-   * @depends testJsonRequired
+   * @todo When for instance a ComponentTextStyle adds a new DropCapStyle()
+   * without the required numberOfLines property, no error is thrown in
+   * Base::__toString().
    */
   public function testSetters() {
 
@@ -46,9 +38,14 @@ class DocumentTest extends PHPUnit_Framework_TestCase {
     $obj->setSubtitle('subtitle');
     $this->assertJsonStringEqualsJsonString($expected, $obj->json());
 
+    // Version can be overridden.
+    $obj->setVersion(1.7);
+    $this->assertSame('1.7', $obj->getVersion());
+    $this->assertStringContainsString('"version":"1.7"', $obj->json());
+
     // Test validation.
     $obj = new Document(1, 'title', 'en', new Layout(7, 1024));
-    $this->assertEquals(FALSE, $obj->json());
+    $this->assertEquals(FALSE, @$obj->json());
 
   }
 

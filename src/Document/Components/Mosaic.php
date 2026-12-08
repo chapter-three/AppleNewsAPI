@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Mosaic.
@@ -15,37 +17,40 @@ use ChapterThree\AppleNewsAPI\Document\GalleryItem;
  */
 class Mosaic extends Component {
 
+  /** @var \ChapterThree\AppleNewsAPI\Document\GalleryItem[]|null */
   protected $items;
 
   /**
    * Implements __construct().
    *
-   * @param array|\ChapterThree\AppleNewsAPI\Document\GalleryItem $items
+   * @param \ChapterThree\AppleNewsAPI\Document\GalleryItem[] $items
    *   GalleryItem items.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct(array $items, $identifier = NULL) {
+  public function __construct(array $items, string|int|null $identifier = NULL) {
     parent::__construct('mosaic', $identifier);
     $this->setItems($items);
   }
 
   /**
    * Getter for items.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\GalleryItem[]|null
    */
-  public function getItems() {
+  public function getItems(): ?array {
     return $this->items;
   }
 
   /**
    * Setter for items.
    *
-   * @param array $value
+   * @param \ChapterThree\AppleNewsAPI\Document\GalleryItem[] $value
    *   Items.
    *
    * @return $this
    */
-  public function setItems(array $value) {
+  public function setItems(array $value): static {
     if (isset($value[0]) &&
         is_object($value[0]) &&
         !$value[0] instanceof GalleryItem

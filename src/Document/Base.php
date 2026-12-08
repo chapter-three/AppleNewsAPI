@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * Base class for AppleNewsAPI\Document classes.
@@ -15,8 +17,7 @@ abstract class Base implements \JsonSerializable {
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  #[\ReturnTypeWillChange]
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     // Define empty attribute values.
     // @see http://php.net/manual/en/language.types.boolean.php#language.types.boolean.casting
     $present = function($value) {
@@ -39,13 +40,13 @@ abstract class Base implements \JsonSerializable {
     $names = array_diff(array_keys($out), $this->optional());
     foreach ($names as $name) {
       if (!isset($out[$name]) || !$present($out[$name])) {
-        $this->triggerError("Missing required attribute ${name}.");
+        $this->triggerError("Missing required attribute {$name}.");
         return NULL;
       }
     }
 
     // Unset optional attributes.
-    $names = array_intersect($this->optional(), array_keys($out));
+    $names = array_intersect(array_unique($this->optional()), array_keys($out));
     foreach ($names as $name) {
       if (!$present($out[$name])) {
         unset($out[$name]);
@@ -64,7 +65,8 @@ abstract class Base implements \JsonSerializable {
    * Implements __toString().
    */
   public function __toString() {
-    return json_encode($this, JSON_UNESCAPED_SLASHES);
+    $json = json_encode($this, JSON_UNESCAPED_SLASHES);
+    return $json === FALSE ? 'null' : $json;
   }
 
   /**
@@ -80,13 +82,44 @@ abstract class Base implements \JsonSerializable {
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array();
   }
 
   /**
-   * Helper function to determine if a value is suffixed by a supported unit.
+   * Converts an object given where a string is accepted.
+   *
+   * Setters that take either a specific class or a string also accept
+   * \Stringable in their signature, so that PHP does not silently convert a
+   * library object of the wrong class into its JSON string.
+   *
+   * @param object $value
+   *   The object that was passed.
+   * @param string $method
+   *   The calling method, for the error message.
+   *
+   * @return string
+   *   The string value of a non-library \Stringable object.
+   *
+   * @throws \TypeError
+   *   If the object belongs to this library or cannot be converted.
+   */
+  protected static function stringFromObject(object $value, string $method): string {
+    if ($value instanceof self || !$value instanceof \Stringable) {
+      throw new \TypeError($method . '(): Argument of class ' . get_class($value) . ' is not accepted.');
+    }
+    return (string) $value;
+  }
+
+  /**
+   * Helper function to determine if a value is a number, optionally suffixed
+   * by a supported unit.
+   *
+   * @see https://developer.apple.com/documentation/applenewsformat/supportedunits
    *
    * @param mixed $value
    *   Value.
@@ -94,18 +127,23 @@ abstract class Base implements \JsonSerializable {
    * @return bool
    *   Result.
    */
-  protected static function isSupportedUnit($value) {
+  protected static function isSupportedUnit(mixed $value): bool {
     $units = array(
       'vh',
       'vw',
       'vmin',
       'vmax',
-      'gut',
+      'dg',
+      'dm',
       'cw',
+      'pw',
       'pt',
+      // Older name for the document gutter unit.
+      'gut',
     );
-    $re = '/^(0|[1-9][0-9]*)(' . implode('|', $units) . ')?$/';
-    return preg_match($re, $value);
+    $re = '/^(0|[1-9][0-9]*)(\.[0-9]+)?(' . implode('|', $units) . ')?$/';
+    return (is_int($value) || is_float($value) || is_string($value)) &&
+      preg_match($re, (string) $value) === 1;
   }
 
   /**
@@ -114,13 +152,13 @@ abstract class Base implements \JsonSerializable {
    * A unit interval is the closed interval [0,1], that is, the set of all real
    * numbers that are greater than or equal to 0 and less than or equal to 1.
    *
-   * @param float|int $value
+   * @param mixed $value
    *   Value.
    *
    * @return bool
    *   Result.
    */
-  protected static function isUnitInterval($value) {
+  protected static function isUnitInterval(mixed $value): bool {
     if (!is_int($value) && !is_float($value)) {
       return FALSE;
     }
@@ -133,14 +171,14 @@ abstract class Base implements \JsonSerializable {
    * Valid codes are hexadecimal numbers of length 3, 6 or 8 (with opacity),
    * prefixed with "#".
    *
-   * @param string $value
+   * @param mixed $value
    *   Value.
    *
    * @return bool
    *   Result.
    */
-  protected static function isHexColor($value) {
-    return preg_match('/^#[0-9A-F]+$/', $value) &&
+  protected static function isHexColor(mixed $value): bool {
+    return is_string($value) && preg_match('/^#[0-9A-F]+$/', $value) &&
       in_array(strlen($value), array(4, 7, 9));
   }
 
@@ -152,10 +190,11 @@ abstract class Base implements \JsonSerializable {
    * @param int $message_type
    *   Matching E_USER_ERROR|E_USER_WARNING|E_USER_NOTICE|E_USER_DEPRECATED.
    */
-  public function triggerError($message, $message_type = E_USER_NOTICE) {
-    $trace = debug_backtrace();
-    trigger_error($message . ' in ' . $trace[0]['file'] . ' on line ' .
-      $trace[0]['line'], $message_type);
+  public function triggerError($message, $message_type = E_USER_NOTICE): void {
+    $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);
+    $file = $trace[0]['file'] ?? 'unknown file';
+    $line = $trace[0]['line'] ?? 0;
+    trigger_error($message . ' in ' . $file . ' on line ' . $line, $message_type);
   }
 
 }

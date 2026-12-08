@@ -1,4 +1,6 @@
+.idea
 /composer.phar
 /vendor
 composer.lock
 src/local/*
+.phpunit.cache

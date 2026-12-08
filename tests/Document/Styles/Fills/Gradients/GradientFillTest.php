@@ -27,7 +27,7 @@ class GradientFillClass extends GradientFill {
 /**
  * Tests for the Fill class.
  */
-class GradientFillTest extends PHPUnit_Framework_TestCase {
+class GradientFillTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Layouts\Layout;
 /**
  * Tests for the Layout class.
  */
-class LayoutTest extends PHPUnit_Framework_TestCase {
+class LayoutTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

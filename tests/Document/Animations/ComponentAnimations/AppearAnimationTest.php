@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Animations\ComponentAnimations\AppearAnim
 /**
  * Tests for the AppearAnimation class.
  */
-class AppearAnimationTest extends PHPUnit_Framework_TestCase {
+class AppearAnimationTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

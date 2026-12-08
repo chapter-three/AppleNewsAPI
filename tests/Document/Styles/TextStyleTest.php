@@ -11,7 +11,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\TextStrokeStyle;
 /**
  * Tests for the ComponentLayout class.
  */
-class TextStyleTest extends PHPUnit_Framework_TestCase {
+class TextStyleTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -64,6 +64,17 @@ class TextStyleTest extends PHPUnit_Framework_TestCase {
     $obj->setFontSize(12);
     $obj->setTracking(0.5);
     $this->assertJsonStringEqualsJsonString($json, $obj->json());
+
+    // Font properties.
+    $obj = new TextStyle();
+    $obj->setFontFamily('Gill Sans')
+      ->setFontStyle('italic')
+      ->setFontWeight(500)
+      ->setFontWidth('condensed');
+    $json = '{"fontFamily":"Gill Sans","fontStyle":"italic","fontWeight":500,"fontWidth":"condensed"}';
+    $this->assertJsonStringEqualsJsonString($json, $obj->json());
+    $obj->setFontWeight('medium');
+    $this->assertSame('medium', $obj->getFontWeight());
 
   }
 

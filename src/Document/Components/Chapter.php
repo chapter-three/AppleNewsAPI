@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Chapter.
@@ -15,22 +17,26 @@ use ChapterThree\AppleNewsAPI\Document\Animations\Scenes\Scene;
  */
 class Chapter extends ComponentNested {
 
+  /** @var \ChapterThree\AppleNewsAPI\Document\Animations\Scenes\Scene|null */
   protected $scene;
 
   /**
    * Implements __construct().
    *
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($identifier = NULL, $role = NULL) {
-    return parent::__construct('chapter', $identifier);
+  public function __construct(string|int|null $identifier = NULL) {
+    parent::__construct('chapter', $identifier);
   }
 
   /**
    * {@inheritdoc}
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'scene',
     ));
@@ -38,8 +44,10 @@ class Chapter extends ComponentNested {
 
   /**
    * Getter for scene.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\Animations\Scenes\Scene|null
    */
-  public function getScene() {
+  public function getScene(): ?Scene {
     return $this->scene;
   }
 
@@ -51,7 +59,7 @@ class Chapter extends ComponentNested {
    *
    * @return $this
    */
-  public function setScene(Scene $scene) {
+  public function setScene(Scene $scene): static {
     $this->scene = $scene;
     return $this;
   }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Border.
@@ -12,24 +14,27 @@ use ChapterThree\AppleNewsAPI\Document\Base;
 /**
  * An Apple News Document Border.
  *
- * @property $all
- * @property $top
- * @property $bottom
- * @property $left
- * @property $right
  */
 class Border extends Base {
 
+  /** @var \ChapterThree\AppleNewsAPI\Document\Styles\StrokeStyle|null */
   protected $all;
+  /** @var bool|null */
   protected $top;
+  /** @var bool|null */
   protected $bottom;
+  /** @var bool|null */
   protected $left;
+  /** @var bool|null */
   protected $right;
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'all',
       'top',
@@ -41,8 +46,10 @@ class Border extends Base {
 
   /**
    * Getter for top.
+   *
+   * @return bool|null
    */
-  public function getTop() {
+  public function getTop(): ?bool {
     return $this->top;
   }
 
@@ -54,15 +61,17 @@ class Border extends Base {
    *
    * @return $this
    */
-  public function setTop($value = true) {
+  public function setTop(bool $value = true): static {
     $this->top = $value;
     return $this;
   }
 
   /**
    * Getter for bottom.
+   *
+   * @return bool|null
    */
-  public function getBottom() {
+  public function getBottom(): ?bool {
     return $this->bottom;
   }
 
@@ -74,15 +83,17 @@ class Border extends Base {
    *
    * @return $this
    */
-  public function setBottom($value = true) {
+  public function setBottom(bool $value = true): static {
     $this->bottom = $value;
     return $this;
   }
 
   /**
    * Getter for left.
+   *
+   * @return bool|null
    */
-  public function getLeft() {
+  public function getLeft(): ?bool {
     return $this->left;
   }
 
@@ -94,15 +105,17 @@ class Border extends Base {
    *
    * @return $this
    */
-  public function setLeft($value = true) {
+  public function setLeft(bool $value = true): static {
     $this->left = $value;
     return $this;
   }
 
   /**
    * Getter for right.
+   *
+   * @return bool|null
    */
-  public function getRight() {
+  public function getRight(): ?bool {
     return $this->right;
   }
 
@@ -114,15 +127,17 @@ class Border extends Base {
    *
    * @return $this
    */
-  public function setRight($value = true) {
+  public function setRight(bool $value = true): static {
     $this->right = $value;
     return $this;
   }
 
   /**
    * Getter for all.
+   *
+   * @return \ChapterThree\AppleNewsAPI\Document\Styles\StrokeStyle|null
    */
-  public function getAll() {
+  public function getAll(): ?StrokeStyle {
     return $this->all;
   }
 
@@ -134,7 +149,7 @@ class Border extends Base {
    *
    * @return $this
    */
-  public function setAll(StrokeStyle $value) {
+  public function setAll(StrokeStyle $value): static {
     $this->all = $value;
     return $this;
   }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Instagram.
@@ -12,6 +14,7 @@ namespace ChapterThree\AppleNewsAPI\Document\Components;
  */
 class Instagram extends Component {
 
+  /** @var string|null */
   protected $URL;
 
   /**
@@ -19,30 +22,32 @@ class Instagram extends Component {
    *
    * @param string $url
    *   Role.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($url, $identifier = NULL) {
+  public function __construct(string $url, string|int|null $identifier = NULL) {
     parent::__construct('instagram', $identifier);
     $this->setUrl($url);
   }
 
   /**
    * Getter for url.
+   *
+   * @return string|null
    */
-  public function getUrl() {
+  public function getUrl(): ?string {
     return $this->URL;
   }
 
   /**
    * Setter for url.
    *
-   * @param mixed $value
+   * @param string $value
    *   Url.
    *
    * @return $this
    */
-  public function setUrl($value) {
+  public function setUrl(string $value): static {
     $this->URL = $value;
     return $this;
   }

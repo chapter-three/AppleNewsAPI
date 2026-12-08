@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Offset;
 /**
  * Tests for the OffsetTest class.
  */
-class OffsetTest extends PHPUnit_Framework_TestCase {
+class OffsetTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -22,9 +22,19 @@ class OffsetTest extends PHPUnit_Framework_TestCase {
     $obj = new Offset(50, -50);
     $this->assertJsonStringEqualsJsonString($json, $obj->json());
 
-    $obj->setX('asdf');
+    try {
+      $obj->setX('asdf');
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertJsonStringEqualsJsonString($json, $obj->json());
-    $obj->setY('asdf');
+    try {
+      $obj->setY('asdf');
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertJsonStringEqualsJsonString($json, $obj->json());
 
   }

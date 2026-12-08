@@ -11,7 +11,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\Fills\VideoFill;
 /**
  * Tests for the Fill class.
  */
-class VideoFillTest extends PHPUnit_Framework_TestCase {
+class VideoFillTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\StrokeStyle;
 /**
  * Tests for the TextStrokeStyle class.
  */
-class StrokeStyleTest extends PHPUnit_Framework_TestCase {
+class StrokeStyleTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

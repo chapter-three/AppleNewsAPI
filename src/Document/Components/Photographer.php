@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Photographer.
@@ -15,13 +17,13 @@ class Photographer extends Text {
   /**
    * Implements __construct().
    *
-   * @param mixed $text
+   * @param string $text
    *   Text.
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($text, $identifier = NULL) {
-    return parent::__construct('photographer', $text, $identifier);
+  public function __construct(string $text, string|int|null $identifier = NULL) {
+    parent::__construct('photographer', $text, $identifier);
   }
 
 }

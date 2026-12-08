@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * Handling of Apple News Document markdown.
@@ -24,17 +26,17 @@ class Markdown {
    * @param string $string
    *   A string without any Markdown.
    *
-   * @return mixed
+   * @return string
    *   $string with any special characters escaped.
    */
-  public static function escape($string) {
+  public static function escape(string $string): string {
     $escaped_chars = str_split(self::ESCAPED_CHARACTERS);
     $escaped_chars_replace = array_map(function($char) {
       return '\\' . $char;
     }, $escaped_chars);
     $string = str_replace($escaped_chars, $escaped_chars_replace, $string);
     // Ignored whitespace.
-    return preg_replace('/\s+/u', ' ', $string);
+    return preg_replace('/\s+/u', ' ', $string) ?? $string;
   }
 
   /**
@@ -43,17 +45,17 @@ class Markdown {
   public $dom;
   
   /**
-   * @var array
+   * @var string[]
    */
   public $white_list;
 
   /**
    * Implements __construct().
    * 
-   * @param array $white_list
+   * @param string[] $white_list
    *   An array of inline-type element names to preserve in situ.
    */
-  public function __construct($white_list = []) {
+  public function __construct(array $white_list = []) {
     $this->white_list = $white_list;
   }
 
@@ -77,18 +79,21 @@ class Markdown {
       return NULL;
     }
     $xp = new \DOMXPath($this->dom);
-    return implode(self::BLOCK_DELIMITER, $this->getBlocks(
-      $xp->query('/html/body')->item(0)->childNodes
-    ));
+    $bodies = $xp->query('/html/body');
+    $body = $bodies ? $bodies->item(0) : NULL;
+    if (!$body instanceof \DOMNode) {
+      return NULL;
+    }
+    return implode(self::BLOCK_DELIMITER, $this->getBlocks($body->childNodes));
   }
 
   /**
    * Converts a \DOMNodeList into a series of Markdown blocks.
    *
-   * @param \DOMNodeList|array $nodes
+   * @param \DOMNodeList<\DOMNode>|\DOMNode[] $nodes
    *   DOM nodes.
    *
-   * @return array
+   * @return string[]
    *   Array of string Markdown blocks.
    */
   protected function getBlocks($nodes) {
@@ -97,11 +102,11 @@ class Markdown {
     // Container for any top-level inline elements.
     $block = '';
     // Add a completed block to $blocks.
-    $add_block = function($string = NULL) use(&$blocks, &$block) {
+    $add_block = function(?string $string = NULL) use(&$blocks, &$block): void {
       if (preg_match('/\S/u', $block)) {
         $blocks[] = trim($block, " \t");
       }
-      if (preg_match('/\S/u', $string)) {
+      if ($string !== NULL && preg_match('/\S/u', $string)) {
         $blocks[] = rtrim($string, " \t");
       }
       $block = '';
@@ -272,7 +277,10 @@ class Markdown {
       if (!empty($block)) {
         $tag->appendChild(new \DOMText($block));
       }
-      $block = $this->dom->saveXML($tag);
+      $xml = $this->dom->saveXML($tag);
+      if ($xml !== FALSE) {
+        $block = $xml;
+      }
     }
 
     return $block;

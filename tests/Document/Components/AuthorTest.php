@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Author;
 /**
  * Tests for the Author class.
  */
-class AuthorTest extends PHPUnit_Framework_TestCase {
+class AuthorTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Styles\DropCapStyle;
 /**
  * Tests for the DropCapStyle class.
  */
-class DropCapStyleTest extends PHPUnit_Framework_TestCase {
+class DropCapStyleTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

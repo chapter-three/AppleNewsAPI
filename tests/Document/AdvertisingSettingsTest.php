@@ -9,7 +9,7 @@ use ChapterThree\AppleNewsAPI\Document\AdvertisingSettings;
 use ChapterThree\AppleNewsAPI\Document\Layouts\AdvertisingLayout;
 use ChapterThree\AppleNewsAPI\Document\Margin;
 
-class AdvertisingSettingsTest extends PHPUnit_Framework_TestCase {
+class AdvertisingSettingsTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting JSON.

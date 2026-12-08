@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Metadata;
 /**
  * Tests for the Metadata class.
  */
-class MetadataTest extends PHPUnit_Framework_TestCase {
+class MetadataTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

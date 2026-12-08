@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document StrokeStyle.
@@ -14,14 +16,20 @@ use ChapterThree\AppleNewsAPI\Document\Base;
  */
 class StrokeStyle extends Base {
 
+  /** @var string|null */
   protected $color;
+  /** @var string|int|float|null */
   protected $width;
+  /** @var string|null */
   protected $style;
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'color',
       'width',
@@ -31,8 +39,10 @@ class StrokeStyle extends Base {
 
   /**
    * Getter for color.
+   *
+   * @return string|null
    */
-  public function getColor() {
+  public function getColor(): ?string {
     return $this->color;
   }
 
@@ -44,7 +54,7 @@ class StrokeStyle extends Base {
    *
    * @return $this
    */
-  public function setColor($value) {
+  public function setColor(string $value): static {
     if ($this->validateColor($value)) {
       $this->color = $value;
     }
@@ -53,20 +63,22 @@ class StrokeStyle extends Base {
 
   /**
    * Getter for width.
+   *
+   * @return string|int|float|null
    */
-  public function getWidth() {
+  public function getWidth(): string|int|float|null {
     return $this->width;
   }
 
   /**
    * Setter for width.
    *
-   * @param string|int $value
+   * @param int|float|string $value
    *   Width.
    *
    * @return $this
    */
-  public function setWidth($value) {
+  public function setWidth(int|float|string $value): static {
     if ($this->validateWidth($value)) {
       $this->width = $value;
     }
@@ -75,8 +87,10 @@ class StrokeStyle extends Base {
 
   /**
    * Getter for style.
+   *
+   * @return string|null
    */
-  public function getStyle() {
+  public function getStyle(): ?string {
     return $this->style;
   }
 
@@ -88,7 +102,7 @@ class StrokeStyle extends Base {
    *
    * @return $this
    */
-  public function setStyle($value) {
+  public function setStyle(string $value): static {
     if ($this->validateStyle($value)) {
       $this->style = $value;
     }
@@ -98,7 +112,7 @@ class StrokeStyle extends Base {
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid = (!isset($this->color) ||
         $this->validateColor($this->color));
     if (!$valid) {
@@ -110,7 +124,7 @@ class StrokeStyle extends Base {
   /**
    * Validates the color attribute.
    */
-  protected function validateColor($value) {
+  protected function validateColor(mixed $value): bool {
     if (!$this->isHexColor($value)) {
       $this->triggerError('color is not valid');
       return FALSE;
@@ -121,7 +135,7 @@ class StrokeStyle extends Base {
   /**
    * Validates the width attribute.
    */
-  protected function validateWidth($value) {
+  protected function validateWidth(mixed $value): bool {
     if (!$this->isSupportedUnit($value)) {
       $this->triggerError('width is not valid');
       return FALSE;
@@ -132,7 +146,7 @@ class StrokeStyle extends Base {
   /**
    * Validates the style attribute.
    */
-  protected function validateStyle($value) {
+  protected function validateStyle(mixed $value): bool {
     if (!in_array($value, array(
         'solid',
         'dashed',

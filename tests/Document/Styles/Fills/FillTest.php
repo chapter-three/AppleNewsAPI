@@ -25,7 +25,7 @@ class FillTestClass extends Fill {
 /**
  * Tests for the Fill class.
  */
-class FillTest extends PHPUnit_Framework_TestCase {
+class FillTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.

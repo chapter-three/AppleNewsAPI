@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document VideoFill.
@@ -12,11 +14,18 @@ namespace ChapterThree\AppleNewsAPI\Document\Styles\Fills;
  */
 class VideoFill extends Fill {
 
+  /** @var string|null */
   protected $URL;
+  /** @var string|null */
   protected $stillURL;
+  /** @var string|null */
   protected $fillMode;
+  /** @var string|null */
   protected $verticalAlignment;
+  /** @var string|null */
   protected $horizontalAlignment;
+  /** @var bool|null */
+  protected $loop;
 
   /**
    * Implements __construct().
@@ -26,7 +35,7 @@ class VideoFill extends Fill {
    * @param string $stillURL
    *   URL.
    */
-  public function __construct($url, $stillURL) {
+  public function __construct(string $url, string $stillURL) {
     parent::__construct('video');
     $this->setUrl($url);
     $this->setStillURL($stillURL);
@@ -34,19 +43,25 @@ class VideoFill extends Fill {
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'fillMode',
       'verticalAlignment',
       'horizontalAlignment',
+      'loop',
     ));
   }
 
   /**
    * Getter for url.
+   *
+   * @return string|null
    */
-  public function getUrl() {
+  public function getUrl(): ?string {
     return $this->URL;
   }
 
@@ -58,15 +73,17 @@ class VideoFill extends Fill {
    *
    * @return $this
    */
-  public function setUrl($value) {
+  public function setUrl(string $value): static {
     $this->URL = $value;
     return $this;
   }
 
   /**
    * Getter for stillURL.
+   *
+   * @return string|null
    */
-  public function getStillURL() {
+  public function getStillURL(): ?string {
     return $this->stillURL;
   }
 
@@ -78,15 +95,17 @@ class VideoFill extends Fill {
    *
    * @return $this
    */
-  public function setStillURL($value) {
+  public function setStillURL(string $value): static {
     $this->stillURL = $value;
     return $this;
   }
 
   /**
    * Getter for fillMode.
+   *
+   * @return string|null
    */
-  public function getFillMode() {
+  public function getFillMode(): ?string {
     return $this->fillMode;
   }
 
@@ -98,7 +117,7 @@ class VideoFill extends Fill {
    *
    * @return $this
    */
-  public function setFillMode($value = 'cover') {
+  public function setFillMode(string $value = 'cover'): static {
     if ($this->validateFillMode($value)) {
       $this->fillMode = $value;
     }
@@ -107,8 +126,10 @@ class VideoFill extends Fill {
 
   /**
    * Getter for verticalAlignment.
+   *
+   * @return string|null
    */
-  public function getVerticalAlignment() {
+  public function getVerticalAlignment(): ?string {
     return $this->verticalAlignment;
   }
 
@@ -120,7 +141,7 @@ class VideoFill extends Fill {
    *
    * @return $this
    */
-  public function setVerticalAlignment($value = 'center') {
+  public function setVerticalAlignment(string $value = 'center'): static {
     if ($this->validateVerticalAlignment($value)) {
       $this->verticalAlignment = $value;
     }
@@ -129,8 +150,10 @@ class VideoFill extends Fill {
 
   /**
    * Getter for horizontalAlignment.
+   *
+   * @return string|null
    */
-  public function getHorizontalAlignment() {
+  public function getHorizontalAlignment(): ?string {
     return $this->horizontalAlignment;
   }
 
@@ -142,7 +165,7 @@ class VideoFill extends Fill {
    *
    * @return $this
    */
-  public function setHorizontalAlignment($value = 'center') {
+  public function setHorizontalAlignment(string $value = 'center'): static {
     if ($this->validateHorizontalAlignment($value)) {
       $this->horizontalAlignment = $value;
     }
@@ -150,9 +173,31 @@ class VideoFill extends Fill {
   }
 
   /**
+   * Getter for loop.
+   *
+   * @return bool|null
+   */
+  public function getLoop(): ?bool {
+    return $this->loop;
+  }
+
+  /**
+   * Setter for loop.
+   *
+   * @param bool $value
+   *   Loop.
+   *
+   * @return $this
+   */
+  public function setLoop(bool $value): static {
+    $this->loop = (bool) $value;
+    return $this;
+  }
+
+  /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid = (!isset($this->fillMode) ||
         $this->validateFillMode($this->fillMode)) &&
       (!isset($this->verticalAlignment) ||
@@ -168,7 +213,7 @@ class VideoFill extends Fill {
   /**
    * Validates the fillMode attribute.
    */
-  protected function validateFillMode($value) {
+  protected function validateFillMode(mixed $value): bool {
     if (!in_array($value, array(
         'fit',
         'cover',
@@ -183,7 +228,7 @@ class VideoFill extends Fill {
   /**
    * Validates the verticalAlignment attribute.
    */
-  protected function validateVerticalAlignment($value) {
+  protected function validateVerticalAlignment(mixed $value): bool {
     if (!in_array($value, array(
         'top',
         'center',
@@ -199,7 +244,7 @@ class VideoFill extends Fill {
   /**
    * Validates the horizontalAlignment attribute.
    */
-  protected function validateHorizontalAlignment($value) {
+  protected function validateHorizontalAlignment(mixed $value): bool {
     if (!in_array($value, array(
         'left',
         'center',

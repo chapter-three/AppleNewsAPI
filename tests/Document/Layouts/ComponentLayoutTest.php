@@ -12,7 +12,7 @@ use ChapterThree\AppleNewsAPI\Document\Margin;
 /**
  * Tests for the ComponentLayout class.
  */
-class ComponentLayoutTest extends PHPUnit_Framework_TestCase {
+class ComponentLayoutTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -25,9 +25,19 @@ class ComponentLayoutTest extends PHPUnit_Framework_TestCase {
     $this->assertEquals($expected, $obj->json());
 
     // Test validation.
-    @$obj->setMargin(new \stdClass());
+    try {
+      $obj->setMargin(new \stdClass());
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertEquals($expected, $obj->json());
-    @$obj->setContentInset(new \stdClass());
+    try {
+      $obj->setContentInset(new \stdClass());
+      $this->fail('Expected a TypeError.');
+    }
+    catch (\TypeError $e) {
+    }
     $this->assertEquals($expected, $obj->json());
     @$obj->setIgnoreDocumentMargin('asdf');
     $this->assertEquals($expected, $obj->json());

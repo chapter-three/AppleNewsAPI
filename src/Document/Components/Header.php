@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document Header.
@@ -15,11 +17,11 @@ class Header extends ComponentNested {
   /**
    * Implements __construct().
    *
-   * @param mixed $identifier
+   * @param string|int|null $identifier
    *   Identifier.
    */
-  public function __construct($identifier = NULL) {
-    return parent::__construct('header', $identifier);
+  public function __construct(string|int|null $identifier = NULL) {
+    parent::__construct('header', $identifier);
   }
 
 }

@@ -12,7 +12,7 @@ use org\bovigo\vfs\content\LargeFileContent;
 /**
  * A test class for PushAPI.
  */
-class PublisherAPITest extends \PHPUnit_Framework_TestCase {
+class PublisherAPITest extends \PHPUnit\Framework\TestCase {
 
   /** @var (const) CRLF */
   const EOL = "\r\n";
@@ -33,7 +33,7 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
   private static $endpoint_path = '';
 
   /** @var (object) PushAPI class object */
-  private $PushAPI;
+  private $publisherApi;
 
   /** @var (const) Contents of the test GIF file */
   const BASE64_1X1_GIF = 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -59,15 +59,13 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
   /**
    * Run before all tests.
    */
-  public static function setUpBeforeClass() {
-    global $argv, $argc;
-
-    // Get variables from the unit test command string.
-    static::$api_key = isset($argv[6]) ? $argv[6] : '';
-    static::$api_key_secret = isset($argv[7]) ? $argv[7] : '';
-    static::$endpoint = isset($argv[8]) ? $argv[8] : '';
-    static::$endpoint_method = isset($argv[9]) ? strtolower($argv[9]) : '';
-    static::$endpoint_path = isset($argv[10]) ? $argv[10] : '';
+  public static function setUpBeforeClass(): void {
+    // Credentials and the endpoint to exercise come from the environment.
+    static::$api_key = (string) getenv('APPLENEWS_API_KEY');
+    static::$api_key_secret = (string) getenv('APPLENEWS_API_SECRET');
+    static::$endpoint = (string) getenv('APPLENEWS_ENDPOINT');
+    static::$endpoint_method = strtolower((string) getenv('APPLENEWS_METHOD'));
+    static::$endpoint_path = (string) getenv('APPLENEWS_PATH');
 
     fwrite(STDOUT, "\nPushAPI Unit Tests:\n\n");
     // Make sure user provides credentials to test PublisherAPI endpoints.
@@ -81,10 +79,10 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
   /**
    *  Create objects against which we will test.
    */
-  protected function setUp() {
+  protected function setUp(): void {
 
     // Set up PublisherAPI object.
-    $this->PublisherAPI = new \ChapterThree\AppleNewsAPI\PublisherAPI(
+    $this->publisherApi = new \ChapterThree\AppleNewsAPI\PublisherAPI(
       self::$api_key,
       self::$api_key_secret,
       self::$endpoint
@@ -107,14 +105,15 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
    * Test PublisherAPI::get().
    *
    * Usage:
-   *   ./vendor/bin/phpunit -v --colors=auto --bootstrap vendor/autoload.php tests/PushAPITest.php
-   *     [API_KEY_ID] [API_SECRET_KEY] [ENDPOINT_URL] get /channels/{channel_id}
+   *   APPLENEWS_API_KEY=... APPLENEWS_API_SECRET=... APPLENEWS_ENDPOINT=...
+   *   APPLENEWS_METHOD=get APPLENEWS_PATH=/channels/{channel_id}
+   *   ./vendor/bin/phpunit tests/PublisherAPITest.php
    */
   public function testGet() {
 
     if (static::$endpoint_method == 'get' && $this->checkPushAPICredentials()) {
 
-      $response = $this->PublisherAPI->get(static::$endpoint_path);
+      $response = $this->publisherApi->get(static::$endpoint_path);
       if (isset($response->errors)) {
         $this->assertTrue(false);
       }
@@ -124,6 +123,9 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
       }
 
     }
+    else {
+      $this->markTestSkipped('Set the APPLENEWS_* environment variables to run live API tests.');
+    }
 
   }
 
@@ -131,14 +133,15 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
    * Test PublisherAPI::delete().
    *
    * Usage:
-   *   ./vendor/bin/phpunit -v --colors=auto --bootstrap vendor/autoload.php tests/PushAPITest.php
-   *     [API_KEY_ID] [API_SECRET_KEY] [ENDPOINT_URL] delete /articles/{article_id}
+   *   APPLENEWS_API_KEY=... APPLENEWS_API_SECRET=... APPLENEWS_ENDPOINT=...
+   *   APPLENEWS_METHOD=delete APPLENEWS_PATH=/articles/{article_id}
+   *   ./vendor/bin/phpunit tests/PublisherAPITest.php
    */
   public function testDelete() {
 
     if (static::$endpoint_method == 'delete' && $this->checkPushAPICredentials()) {
 
-      $response = $this->PublisherAPI->delete(static::$endpoint_path);
+      $response = $this->publisherApi->delete(static::$endpoint_path);
       if (isset($response->errors)) {
         $this->assertTrue(false);
       }
@@ -148,6 +151,9 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
       }
 
     }
+    else {
+      $this->markTestSkipped('Set the APPLENEWS_* environment variables to run live API tests.');
+    }
 
   }
 
@@ -156,8 +162,9 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
    * Test PublisherAPI::post().
    *
    * Usage:
-   *   ./vendor/bin/phpunit -v --colors=auto --bootstrap vendor/autoload.php tests/PushAPITest.php
-   *     [API_KEY_ID] [API_SECRET_KEY] [ENDPOINT_URL] post /channels/{channel_id}/articles
+   *   APPLENEWS_API_KEY=... APPLENEWS_API_SECRET=... APPLENEWS_ENDPOINT=...
+   *   APPLENEWS_METHOD=post APPLENEWS_PATH=/channels/{channel_id}/articles
+   *   ./vendor/bin/phpunit tests/PublisherAPITest.php
    */
   public function testPost() {
 
@@ -166,7 +173,7 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
       // Add test article.json file.
       $this->files[] = __DIR__ . '/PublisherAPI/article.json';
 
-      $response = $this->PublisherAPI->post(static::$endpoint_path, [],
+      $response = $this->publisherApi->post(static::$endpoint_path, [],
         [
           'files' => $this->files,
           'json'  => '',
@@ -182,6 +189,9 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
       }
 
     }
+    else {
+      $this->markTestSkipped('Set the APPLENEWS_* environment variables to run live API tests.');
+    }
 
   }
 
@@ -194,12 +204,11 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
 
     $reflection = new \ReflectionClass('\ChapterThree\AppleNewsAPI\PublisherAPI');
     $method = $reflection->getMethod('getFileInformation');
-    $method->setAccessible(true);
 
     // Process each file and generate multipart form data.
     foreach ($this->files as $path) {
       // Load file information.
-      $file = $method->invokeArgs($this->PublisherAPI, [$path]);
+      $file = $method->invokeArgs($this->publisherApi, [$path]);
       $expected =
   	    [
   	      'name'      => 'image',
@@ -228,20 +237,16 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
 
     // Access protected method getFileInformation().
     $getFileInformation = $reflection->getMethod('getFileInformation');
-    $getFileInformation->setAccessible(true);
 
     // Access protected method multipartPart().
     $multipartPart = $reflection->getMethod('multipartPart');
-    $multipartPart->setAccessible(true);
 
     // Access protected method multipartFinalize().
     $multipartFinalize = $reflection->getMethod('multipartFinalize');
-    $multipartFinalize->setAccessible(true);
 
     // Get private property.
     $getBoundary = $reflection->getProperty('boundary');
-    $getBoundary->setAccessible(true);
-    $boundary = $getBoundary->getValue($this->PublisherAPI);
+    $boundary = $getBoundary->getValue($this->publisherApi);
 
     // Multiparts
     $multiparts = [];
@@ -249,9 +254,9 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
     // Process each file and generate multipart form data.
     foreach ($this->files as $path) {
       // Load file information.
-      $file = $getFileInformation->invokeArgs($this->PublisherAPI, [$path]);
+      $file = $getFileInformation->invokeArgs($this->publisherApi, [$path]);
       $multiparts[] = $multipartPart->invokeArgs(
-      	$this->PublisherAPI,
+      	$this->publisherApi,
       	[
           [
             'filename'   => $file['filename'],
@@ -265,12 +270,12 @@ class PublisherAPITest extends \PHPUnit_Framework_TestCase {
     }
 
     // Generate finalized version of the multipart data.
-    $contents = $multipartFinalize->invokeArgs($this->PublisherAPI, [$multiparts]);
+    $contents = $multipartFinalize->invokeArgs($this->publisherApi, [$multiparts]);
     // Get rid of first boundary.
-    $multipart1 = '--' . $boundary . static::EOL .  preg_replace('/^.+\n/', '', $contents);
+    $multipart1 = '--' . $boundary . static::EOL .  preg_replace('/^[^\n]+\n/', '', $contents);
 
     // Load test file.
-    $file = $getFileInformation->invokeArgs($this->PublisherAPI, [$this->files[0]]);
+    $file = $getFileInformation->invokeArgs($this->publisherApi, [$this->files[0]]);
 
     // Expected multipart content.
     $multipart2 = '--' . $boundary . static::EOL;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * @file
  * An Apple News Document MoveInAnimation.
@@ -12,19 +14,23 @@ namespace ChapterThree\AppleNewsAPI\Document\Animations\ComponentAnimations;
  */
 class MoveInAnimation extends ComponentAnimation {
 
+  /** @var string|null */
   protected $preferredStartingPosition;
 
   /**
    * Implements __construct().
    */
   public function __construct() {
-    return parent::__construct('move_in');
+    parent::__construct('move_in');
   }
 
   /**
    * Define optional properties.
+   *
+   * @return string[]
+   *   Names of optional properties.
    */
-  protected function optional() {
+  protected function optional(): array {
     return array_merge(parent::optional(), array(
       'preferredStartingPosition',
     ));
@@ -32,20 +38,22 @@ class MoveInAnimation extends ComponentAnimation {
 
   /**
    * Getter for preferredStartingPosition.
+   *
+   * @return string|null
    */
-  public function getPreferredStartingPosition() {
+  public function getPreferredStartingPosition(): ?string {
     return $this->preferredStartingPosition;
   }
 
   /**
    * Setter for preferredStartingPosition.
    *
-   * @param mixed $value
+   * @param string $value
    *   preferredStartingPosition.
    *
    * @return $this
    */
-  public function setPreferredStartingPosition($value) {
+  public function setPreferredStartingPosition(string $value): static {
     if ($this->validatePreferredStartingPosition($value)) {
       $this->preferredStartingPosition = $value;
     }
@@ -55,7 +63,7 @@ class MoveInAnimation extends ComponentAnimation {
   /**
    * Implements JsonSerializable::jsonSerialize().
    */
-  public function jsonSerialize() {
+  public function jsonSerialize(): mixed {
     $valid = !isset($this->preferredStartingPosition) ||
       $this->validatePreferredStartingPosition($this->preferredStartingPosition);
     if (!$valid) {
@@ -67,7 +75,7 @@ class MoveInAnimation extends ComponentAnimation {
   /**
    * Validates the preferredStartingPosition attribute.
    */
-  protected function validatePreferredStartingPosition($value) {
+  protected function validatePreferredStartingPosition(mixed $value): bool {
     if (!in_array($value, array('left', 'right'))) {
       $this->triggerError('preferredStartingPosition not one of "left" or "right"');
       return FALSE;

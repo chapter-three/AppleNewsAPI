@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Heading;
 /**
  * Tests for the Heading class.
  */
-class HeadingTest extends PHPUnit_Framework_TestCase {
+class HeadingTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
@@ -24,7 +24,7 @@ class HeadingTest extends PHPUnit_Framework_TestCase {
 
     // Validate.
     @$obj->setRole('asdf');
-    $this->assertEquals(FALSE, $obj->json());
+    $this->assertEquals(FALSE, @$obj->json());
 
   }
 

@@ -10,7 +10,7 @@ use ChapterThree\AppleNewsAPI\Document\Components\Intro;
 /**
  * Tests for the Intro class.
  */
-class IntroTest extends PHPUnit_Framework_TestCase {
+class IntroTest extends \PHPUnit\Framework\TestCase {
 
   /**
    * Setting properties and outputting json.
